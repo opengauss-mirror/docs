@@ -16,11 +16,11 @@ openGauss提供了逻辑解码功能，通过反解xlog的方式生成逻辑日�
 **图 1**  逻辑复制<a name="zh-cn_topic_0283136720_zh-cn_topic_0237121452_fig65787201989"></a>  
 ![逻辑复制](figures/logical-replication.png)
 
-逻辑复制由两部分组成：逻辑解码和数据复制。逻辑解码会输出以事务为单位组织的逻辑日志。业务或数据库中间件将会对逻辑日志进行解析并最终实现数据复制。openGauss当前只提供逻辑解码功能，因此本章节只涉及逻辑解码的说明。
+逻辑复制由两部分组成：逻辑解码和数据复制。逻辑解码会输出以事务为单位组织的逻辑日志。业务或数据库中间件将会对逻辑日志进行解析并最终实现数据复制。本章节介绍供外部消费者使用的逻辑解码接口；数据库间的发布订阅请参见[订阅](subscriptions.md)。
 
 逻辑解码为逻辑复制提供事务解码的基础能力，openGauss使用SQL函数接口进行逻辑解码。此方法调用方便，不需使用工具，对接外部工具接口也比较清晰，不需要额外适配。
 
-由于逻辑日志是以事务为单位的，在事务提交后才能输出，且逻辑解码是由用户驱动的；因此为了防止事务开始时的xlog被系统回收，或所需的事务信息被VACUUM回收，openGauss使用了逻辑复制槽，用于阻塞xlog的回收。
+普通解码模式在事务提交后输出变更。启用流式解码后，满足条件的大事务可在提交前分片输出，最终由提交或回滚消息确定结果。逻辑复制槽用于保留解码所需的xlog和事务信息。
 
 一个逻辑复制槽表示一个更改流，这些更改可以在其它数据库中以它们在原数据库上产生的顺序被重放。逻辑复制槽，由每个逻辑日志的获取者维护一个。
 
@@ -64,3 +64,13 @@ openGauss提供了逻辑解码功能，通过反解xlog的方式生成逻辑日�
 - 单次解码数据量再增大，解码性能无明显提升。
 
 如果采用pg\_logical\_slot\_peek\_changes + pg\_replication\_slot\_advance 方式，解码性能相比采用pg\_logical\_slot\_get\_changes时要下降30%～50%。
+
+## 流式逻辑解码
+
+流式解码使用 `logical_decoding_work_mem` 控制重排缓冲区的内存阈值。达到阈值且事务具备流式输出条件时，可提前输出分片；未启用或无法进行流式输出时，仍可能落盘。该阈值不是业务事务大小或数据库进程总内存的硬上限。
+
+- 发布订阅：通过 `CREATE/ALTER SUBSCRIPTION ... streaming=on` 开启，参见[订阅](subscriptions.md#streaming-subscriptions)。
+- 外部输出插件：`mppdb_decoding`、`sql_decoding`、`test_decoding` 通过 `stream-changes=on` 开启，参见[SQL接口](logical_decoding_by_sql_function_interfaces.md#streaming-sql-decoding)和[pg_recvlogical](../tool_and_commandreference/pg_recvlogical.md#streaming-output)。
+- 消费端必须处理分片、提交、整事务回滚和子事务回滚；不能把收到的每条变更当作已提交数据。
+
+以上输出插件示例采用单路流式解码，不将 `stream-changes` 与 `parallel-decode-num` 组合使用。订阅端可通过 `streaming=parallel` 配置流式事务并行应用，使用方法见[订阅](subscriptions.md#parallel-apply)。

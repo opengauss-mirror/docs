@@ -72,7 +72,7 @@ pg_recvlogical [OPTION]...
 
     指定向逻辑复制槽的输出插件添加参数。
 
-    参数的取值为：include-xids、skip-empty-xacts、include-timestamp、only-local、force-binary、white-table-list、standby-connection、parallel-decode-num、decode-style、sending-batch、max-txn-in-memory、max-reorderbuffer-in-memory。
+    参数的取值为：include-xids、skip-empty-xacts、include-timestamp、only-local、force-binary、white-table-list、standby-connection、parallel-decode-num、decode-style、sending-batch、max-txn-in-memory、max-reorderbuffer-in-memory、stream-changes。
 
     详细请参见《SQL参考》中“ 内置函数 \> 系统管理函数 \> 逻辑复制函数\> pg_logical_slot_peek_changes > options”以及
     [示例：逻辑复制代码示例](../developer_guide/example_logic_replication_code.md)章节。
@@ -155,3 +155,33 @@ pg_recvlogical [OPTION]...
     ```
     pg_recvlogical -d postgres -S test_slot -p 26000 --drop
     ```
+
+## 接收流式事务<a name="streaming-output"></a>
+
+`mppdb_decoding`、`sql_decoding`、`test_decoding` 可通过 `-o stream-changes=on` 开启流式输出，默认关闭。仅在支持流式逻辑解码的版本使用该选项。本例使用 `mppdb_decoding`，不启用 `parallel-decode-num`。
+
+1. 在发布端配置 `logical_decoding_work_mem`，然后启动新的解码连接。专用测试环境可设为 `64kB`；默认值为 `64MB`，测试结束后恢复原值。
+2. 在客户端设置连接信息，创建一个专用槽。`PGPORT` 为 HA 端口，密码由工具提示输入：
+
+   ```bash
+   export PGHOST=127.0.0.1
+   export PGPORT=5433
+   export PGUSER=repl_user
+   export PGDATABASE=testdb
+
+   pg_recvlogical -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDATABASE" \
+     --create -S stream_recv_slot -P mppdb_decoding -W
+   pg_recvlogical -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDATABASE" \
+     --start -S stream_recv_slot \
+     -o stream-changes=on -o include-xids=on -f - -W
+   ```
+
+3. 在另一个会话执行大事务的写入，先保持事务未提交。接收端看到该事务的 `stream_start`、行变更和 `stream_stop` 后，再执行 `COMMIT` 或 `ROLLBACK`，观察对应的 `stream_commit` 或 `stream_abort`。可参考 [SQL 函数示例](../database_om_guide/logical_decoding_by_sql_function_interfaces.md#streaming-sql-decoding)中的写入语句，但不要同时读取同一个槽。
+4. 按 `Ctrl+C` 停止接收后删除槽：
+
+   ```bash
+   pg_recvlogical -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDATABASE" \
+     --drop -S stream_recv_slot -W
+   ```
+
+如果服务器已安装 `sql_decoding` 或 `test_decoding`，可删除槽后使用对应的 `-P` 值重新创建。槽绑定的插件不能通过 `--start -P` 切换。`stream_stop` 表示分片结束；工具只接收输出，消费端需自行处理事务、子事务回滚和重连去重。

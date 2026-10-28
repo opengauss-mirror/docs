@@ -8,7 +8,7 @@ keywords: [openGauss, 内存, 数据库参考, memorypool\_enable, memorypool\_s
 介绍与内存相关的参数设置。
 
 >[!TIP]须知
->这些参数只能在数据库服务重新启动后生效。
+>各参数的生效方式以对应的参数类型和说明为准。
 
 ## memorypool\_enable<a name="zh-cn_topic_0283136786_zh-cn_topic_0237124699_zh-cn_topic_0059777577_s630c23ad11044fafae4ed851bc89169a"></a>
 
@@ -460,3 +460,20 @@ resilience_memory_reject_percent = '70,90'
 
 **设置建议：**
 如若针对中量级堆页面清理开启预读功能，该参数大小阈值并非越大越好，推荐设置为64kB，高于该推荐阈值性能提升有限，甚至可能会导致清理性能劣化。
+
+## logical_decoding_work_mem<a name="logical-decoding-work-mem"></a>
+
+**参数说明**：设置每个逻辑解码重排缓冲区使用的内存阈值。达到阈值时，满足流式输出条件的事务可以分片输出；否则可能将变更写入磁盘。该值不是单个事务大小或数据库总内存的上限。
+
+该参数属于USERSET类型，可在解码会话中使用 `SET`，也可在 `postgresql.conf` 中设置并重新加载配置。对于发布订阅或 `pg_recvlogical`，应配置发布端的解码连接；在业务写入会话中设置不会影响其他会话。
+
+**取值范围**：整型，最小值为64，未指定单位时为kB。
+
+**默认值**：64MB。
+
+```sql
+SHOW logical_decoding_work_mem;
+SET logical_decoding_work_mem='64MB';
+```
+
+流式输出的开关和使用方法见[逻辑解码概述](../database_om_guide/logical_decoding_overview.md)。

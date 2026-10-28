@@ -31,3 +31,152 @@
 逻辑复制应用进程以 `session_replication_role = replica` 应用变更。默认启用方式的触发器（`ENABLE TRIGGER`）不会触发，`ENABLE REPLICA TRIGGER` 和 `ENABLE ALWAYS TRIGGER` 启用的触发器按各自的触发条件执行。默认外键检查由触发器执行，因此应用进程会跳过订阅端独有的默认外键检查。可以在订阅端用 `NOT EXISTS` 查询查找外键有值但缺少对应父表记录的行，并在发布端建立需要由写入端保证的外键约束。
 
 `CHECK` 和 `NOT NULL` 约束仍会检查复制写入。约束冲突会使应用进程反复重试同一事务，后续事务也会等待。请根据订阅端日志中的约束名称或列名定位冲突。如果约束只在订阅端定义，且业务允许复制这些行，可在订阅端调整约束，或按 [ALTER TABLE](../sql_reference/alter_table.md) 移除相应的 `CHECK` 或 `NOT NULL` 约束。修复后，可查看 [PG_STAT_SUBSCRIPTION](../database_reference/pg_stat_subscription.md) 并核对目标表，确认原事务已成功应用、后续变更继续同步。发布端随后提交的更正事务会排在原事务之后，无法解除原事务的阻塞。确需用 [ALTER SUBSCRIPTION](../sql_reference/alter_subscription.md) 的 `skiplsn` 恢复时，应确认对应的提交 LSN，并核对两端数据，因为该选项会跳过整笔事务。
+
+## 流式订阅<a name="streaming-subscriptions"></a>
+
+普通模式在事务提交后输出变更。流式模式允许发布端提前分片发送大事务。`streaming=on` 将分片写入临时文件，收到提交消息后串行应用；`streaming=parallel` 允许多个 Worker 提前应用不同的流式事务，并按发布端提交顺序协调提交。两种流式模式都在收到提交消息后才提交订阅端事务；`STREAM STOP` 仅表示当前分片结束。
+
+### 1. 准备环境
+
+使用支持流式逻辑复制的发布端和订阅端，先完成发布订阅的连接、认证和复制槽配置。发布端设置 `wal_level=logical`，订阅端启用 `enable_subscription`，并为 `max_wal_senders`、`max_replication_slots` 和 `max_logical_replication_workers` 配置足够容量。连接串使用发布端的 HA 端口。
+
+以下仅用于专用测试库。为了用少量数据触发分片，在发布端设置解码内存阈值，然后新建订阅连接：
+
+```bash
+gs_guc reload -D "$GAUSSDATA" -c "logical_decoding_work_mem=64kB"
+```
+
+`64kB` 仅为演示值，测试结束后恢复原值；默认值为 `64MB`。该参数作用于解码端，业务写入会话中的 `SET` 不会修改另一个复制连接的设置。参数说明见[内存](../database_reference/memory.md#logical-decoding-work-mem)。
+
+### 2. 创建发布和流式订阅
+
+分别在两端创建同名空表：
+
+```sql
+CREATE TABLE stream_demo (id integer PRIMARY KEY, payload text);
+```
+
+在发布端创建发布：
+
+```sql
+CREATE PUBLICATION stream_demo_pub FOR TABLE stream_demo;
+```
+
+在订阅端创建订阅，将连接信息替换为实际值：
+
+```sql
+CREATE SUBSCRIPTION stream_demo_sub
+CONNECTION 'host=publisher_ip port=publisher_ha_port user=repl_user dbname=testdb password=your_password'
+PUBLICATION stream_demo_pub
+WITH (copy_data=false, streaming=on);
+
+SELECT subname, substreaming
+FROM pg_subscription WHERE subname='stream_demo_sub';
+```
+
+`substreaming` 应为 `t`。本例两端使用空表，所以设置 `copy_data=false`；此选项不会同步已有数据。流式开关不会替代初始数据同步。
+
+### 3. 验证提交和回滚
+
+在发布端执行以下语句，暂不提交：
+
+```sql
+BEGIN;
+INSERT INTO stream_demo
+SELECT i, repeat(md5(i::text), 32) FROM generate_series(1, 3000) i;
+```
+
+在订阅端执行 `SELECT count(*) FROM stream_demo;`，结果应为 `0`。在发布端执行 `COMMIT;` 后，等待异步复制完成，再查询应为 `3000`。
+
+在发布端验证整事务回滚和保存点回滚：
+
+```sql
+BEGIN;
+INSERT INTO stream_demo
+SELECT i, repeat(md5(i::text), 32) FROM generate_series(10001, 13000) i;
+ROLLBACK;
+
+BEGIN;
+INSERT INTO stream_demo VALUES (3001, 'keep');
+SAVEPOINT s1;
+INSERT INTO stream_demo
+SELECT i, repeat(md5(i::text), 32) FROM generate_series(20001, 23000) i;
+ROLLBACK TO SAVEPOINT s1;
+INSERT INTO stream_demo VALUES (3002, 'after rollback');
+COMMIT;
+```
+
+等待同步后，在订阅端验证：
+
+```sql
+SELECT count(*) FROM stream_demo;  -- 3002
+SELECT count(*) FROM stream_demo WHERE id >= 10001;  -- 0
+```
+
+行数用于验证事务语义，不单独证明发生了流式分片；观察分片可参考 [pg_recvlogical](https://docs.opengauss.org/zh/docs/latest/tool_and_commandreference/pg_recvlogical.html#streaming-output)。
+
+### 4. 订阅端并行应用<a name="parallel-apply"></a>
+
+在前述测试环境和表的基础上，订阅端可通过 `streaming=parallel` 允许多个流式事务并行应用。发布端事务须产生流式分片，订阅端目标表须完成同步。每个并行 Worker 应用一个流式事务；可同时使用的 Worker 数量取决于每订阅上限和实例剩余逻辑复制 Worker 槽位。
+
+在订阅端检查 Worker 容量：
+
+```sql
+SHOW max_logical_replication_workers;
+SHOW max_parallel_apply_workers_per_subscription;
+```
+
+`max_parallel_apply_workers_per_subscription` 默认值为 `2`，取值范围为 `0`~`64`，设置为 `0` 时使用临时文件串行应用。该参数在订阅端重新加载配置后生效。`max_logical_replication_workers` 为实例级总量限制，需要同时容纳订阅主应用线程、表同步 Worker 和并行应用 Worker；如需调整该参数，应重启实例。参数说明见[备服务器](../database_reference/standby_server.md#max_parallel_apply_workers_per_subscription)。
+
+在订阅端切换模式并检查目录字段：
+
+```sql
+ALTER SUBSCRIPTION stream_demo_sub SET (streaming=parallel);
+SELECT subname, substreaming, subparallel
+FROM pg_subscription WHERE subname='stream_demo_sub';
+```
+
+`substreaming` 和 `subparallel` 均应为 `t`。这些字段表示配置状态；运行中的并行 Worker 可在后续步骤中观察。
+
+在发布端两个独立会话中依次执行以下事务，均暂不提交。示例使用前述 `64kB` 解码内存阈值，ID 范围与前述示例互不重叠。
+
+```sql
+-- 发布端会话 A
+BEGIN;
+INSERT INTO stream_demo
+SELECT i, repeat(md5(i::text), 32) FROM generate_series(30001, 33000) i;
+
+-- 发布端会话 B
+BEGIN;
+INSERT INTO stream_demo
+SELECT i, repeat(md5(i::text), 32) FROM generate_series(40001, 43000) i;
+```
+
+在两个事务保持未提交时，从订阅端新会话执行以下查询。等待流式分片到达后，可观察到 `ParallelApplyWorker`。若没有出现，检查实例剩余 Worker 槽位、目标表同步状态和分片条件。
+
+```sql
+SELECT pid, application_name, state
+FROM pg_stat_activity
+WHERE application_name='ParallelApplyWorker'
+  AND datname=current_database();
+
+SELECT count(*) FROM stream_demo
+WHERE id BETWEEN 30001 AND 33000 OR id BETWEEN 40001 AND 43000;
+-- 两个发布端事务均未提交时，结果为 0。
+```
+
+分别在发布端会话 B、会话 A 执行 `COMMIT;`。等待异步复制追平后，订阅端上述行数查询应为 `6000`。并行 Worker 按发布端提交顺序协调提交，保持事务原子性；整事务回滚和保存点回滚可按第 3 节步骤使用新的 ID 范围验证。
+
+当 Worker 不足或事务不满足并行应用条件时，系统回退到临时文件串行应用。并行 Worker 的消息队列持续满载时，后续变更可经临时文件传输，因此即使启用并行应用也应为临时文件预留磁盘空间。
+
+### 5. 修改开关和清理
+
+```sql
+-- 在订阅端执行。修改后应用线程会重启并重新连接。
+ALTER SUBSCRIPTION stream_demo_sub SET (streaming=parallel);
+ALTER SUBSCRIPTION stream_demo_sub SET (streaming=off);
+ALTER SUBSCRIPTION stream_demo_sub SET (streaming=on);
+DROP SUBSCRIPTION stream_demo_sub;
+```
+
+保持发布端可连接，以便删除订阅时清理对应复制槽。随后在发布端执行 `DROP PUBLICATION stream_demo_pub;`，两端分别执行 `DROP TABLE stream_demo;`，并恢复原来的解码内存参数。
