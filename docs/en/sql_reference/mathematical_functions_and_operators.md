@@ -805,6 +805,38 @@ keywords: [openGauss, Mathematical Functions and Operators, SQL, Mathematical Op
     (1 row)
     ```
 
+- log10\(x numeric\)
+
+    Description: Base-10 logarithm.
+
+    Return type: numeric, In B-compatibility mode databases, the return type is double precision.
+
+    Example:
+
+    ```sql
+    openGauss=# SELECT log10(10.0);
+           log10         
+    --------------------
+     1.0000000000000000
+    (1 row)
+    ```
+
+- log10\(x double precision\)
+
+    Description: Base-10 logarithm.
+
+    Return type: double precision
+
+    Example:
+
+    ```sql
+    openGauss=# SELECT log10(10);
+     log10
+    -------
+         1
+    (1 row)
+    ```
+
 - mod\(x,y\)
 
     Description: Remainder (modulo) of x/y. If x is 0, then 0 is returned.
