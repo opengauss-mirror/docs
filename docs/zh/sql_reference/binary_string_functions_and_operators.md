@@ -141,6 +141,10 @@ openGauss也提供了函数调用所使用的常用语法。
     (1 row)
     ```
 
+    >[!NOTE]说明
+    >
+    >第一个参数string仅支持bit或bytea类型。
+
 - get\_byte\(string, offset\)
 
     描述：从字符串中抽取字节。
@@ -172,6 +176,10 @@ openGauss也提供了函数调用所使用的常用语法。
      \x5468006f6d4173
     (1 row)
     ```
+
+    >[!NOTE]说明
+    >
+    >第一个参数string仅支持bit或bytea类型。
 
 - set\_byte\(string,offset, newvalue\)
 

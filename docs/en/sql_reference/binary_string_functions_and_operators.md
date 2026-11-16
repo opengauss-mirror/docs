@@ -141,6 +141,10 @@ openGauss provides common syntax used for calling functions.
     (1 row)
     ```
 
+    >[!NOTE]NOTE
+    >
+    >The first argument, string, supports only the bit and bytea types.
+
 - get\_byte\(string, offset\)
 
     Description: Extracts bytes from a string.
@@ -172,6 +176,10 @@ openGauss provides common syntax used for calling functions.
      \x5468006f6d4173
     (1 row)
     ```
+
+    >[!NOTE]NOTE
+    >
+    >The first argument, string, supports only the bit and bytea types.
 
 - set\_byte\(string,offset, newvalue\)
 
