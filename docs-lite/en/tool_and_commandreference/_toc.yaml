@@ -2,7 +2,7 @@ label: Tool and Command Reference
 isManual: true
 sections:
   - label: Overview
-    href: ./overview.md
+    href: ./tool_overview.md
   - label: Client Tool
     sections:
       - label: Meta-Command Reference

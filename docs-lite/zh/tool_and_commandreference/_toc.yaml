@@ -2,7 +2,7 @@ label: 工具和命令参考
 isManual: true
 sections:
   - label: 工具一览表
-    href: ./overview.md
+    href: ./tool_overview.md
   - label: 客户端工具
     sections:
       - label: gsql
