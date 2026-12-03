@@ -855,6 +855,26 @@ set sql_beta_feature=none;
 
 **默认值**： 1
 
+## enable\_stream\_noblock\_memcopy
+
+**参数说明**：控制是否为本地行式 Stream 启用非阻塞元组缓冲。开启后，当消费者暂时无法接收数据时，生产者可以先将元组存入缓冲区，随后再发送给目标消费者，从而减少等待。缓冲区已满且无法通过非阻塞发送腾出空间时，生产者仍会阻塞等待。
+
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
+
+**取值范围**： 布尔型，true表示开启，false表示关闭。
+
+**默认值**： false
+
+## stream\_noblock\_memcopy\_buffer\_size
+
+**参数说明**：设置每个生产者最多可同时缓冲的元组数。同一生产者的多个消费者通道共享这一容量。该参数在 `enable_stream_noblock_memcopy` 开启时生效。增大取值可以容纳更多待发送的元组，也会增加缓冲区的内存开销。
+
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
+
+**取值范围**： 整型，64\~8192，且必须是2的幂。
+
+**默认值**： 128
+
 ## enable\_seqscan\_dopcost<a name="zh-cn_topic_0283137548_zh-cn_topic_0237124743_section1686640511"></a>
 
 **参数说明**：控制是否对SeqScan代价考虑并行度（query\_dop）进行计算。
