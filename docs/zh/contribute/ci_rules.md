@@ -84,7 +84,7 @@ Link Validity Check 将检查文档中出现的所有链接是否有效。
 
 ## markdownlint
 
-Markdown Lint 对markdown文档的格式进行检视。markdownlint规则介绍及本仓规则设置，请参考[**检查规则**](https://gitcode.com/opengauss/docs/blob/stable-common/docs/zh/contribute/markdownlint_rules.md)。
+Markdown Lint 对markdown文档的格式进行检视。markdownlint规则介绍及本仓规则设置，请参考[**检查规则**](./markdownlint_rules.md)。
 
 ## codespell-check
 
