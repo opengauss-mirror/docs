@@ -62,7 +62,7 @@ Indexes can be used to improve database query performance, but improper use will
 - Dropping an Index
 
     ```
-    DROP INDEX index_name;
+    DROP INDEX [schema_name.]index_name;
     ```
 
 ## Parameter Description<a name="section9316102894620"></a>
