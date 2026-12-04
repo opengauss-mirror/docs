@@ -60,7 +60,7 @@ Indexes are primarily used to enhance database performance \(though inappropriat
 -   Index deletion
 
     ```
-    DROP INDEX index_name;
+    DROP INDEX [schema_name.]index_name;
     ```
 
 
