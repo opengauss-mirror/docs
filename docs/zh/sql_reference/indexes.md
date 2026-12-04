@@ -60,7 +60,7 @@ keywords: [openGauss, 索引, SQL参考, 语法格式, 参数说明]
 - 删除索引
 
     ```
-    DROP INDEX index_name;
+    DROP INDEX [schema_name.]index_name;
     ```
 
 ## 参数说明<a name="section9316102894620"></a>

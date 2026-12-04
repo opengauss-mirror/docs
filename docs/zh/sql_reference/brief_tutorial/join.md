@@ -7,7 +7,7 @@ keywords: [openGauss, JOIN, SQL参考, 交叉连接, 内连接]
 
 JOIN子句用于把来自两个或多个表的行结合起来，基于这些表之间的共同字段。
 
-在openGauss中，JOIN有五种连接类型：
+本节介绍openGauss中的六种连接类型：
 
 - CROSS JOIN ：交叉连接
 - INNER JOIN：内连接
