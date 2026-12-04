@@ -119,7 +119,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**： 使用HNSW索引扫描时的动态候选集大小。
 
-该参数仅支持[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应方法三进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 整型，1\~1000
 
@@ -134,7 +134,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**： 使用IVFFLAT索引扫描时的动态候选集大小。
 
-该参数仅支持[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应方法三进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 整型，1\~32768
 
@@ -150,7 +150,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**： HNSW索引开启PQ时，在早停策略中设置图搜索的最大连续迭代次数。
 
-该参数仅支持[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应方法三进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 整型，160~INT32_MAX
 
@@ -180,7 +180,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**： 索引是否开启IVFFLAT-NPU加速功能。
 
-该参数属于POSTMASTER类型参数，请参考[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
+该参数属于POSTMASTER类型参数，请参考[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t290c8f15953843db8d8e53d867cd893d)中对应设置方法进行设置。
 
 **取值范围**： 布尔型，on/off
 
@@ -194,7 +194,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**： 设置IVFFLAT-NPU加速功能使用的NPU卡编号，需要同时设置`enable_ivfflat_npu`为on。
 
-该参数属于POSTMASTER类型参数，请参考[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
+该参数属于POSTMASTER类型参数，请参考[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t290c8f15953843db8d8e53d867cd893d)中对应设置方法进行设置。
 
 **设置方式**： 1.'(ivfflat_npubind_info: 1, 2)'，使用编号为1、2的NPU卡；2. '(ivfflat_npubind_info: 0-7)'，使用编号0-7的NPU卡。
 
@@ -204,7 +204,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**：检索时是否在 NPU 内存中缓存原始向量数据。将其设置为"on"可提升检索性能，而将其设置为"off"则可节省 NPU 内存。需要同时设置`enable_ivfflat_npu`为on。
 
-该参数属于POSTMASTER类型参数，请参考[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
+该参数属于POSTMASTER类型参数，请参考[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t290c8f15953843db8d8e53d867cd893d)中对应设置方法进行设置。
 
 **取值范围**： 布尔型，on/off
 
@@ -214,7 +214,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**： 使用DISKANN索引扫描时的动态候选集大小。
 
-该参数仅支持[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t290c8f15953843db8d8e53d867cd893d)中对应方法三进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 整型，1\~32768
 
@@ -230,7 +230,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**：使用GV_GRAPH索引扫描时，从图索引中获取的候选记录数。
 
-该参数属于USERSET类型。请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。使用`SET`修改时，只对当前会话生效。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。使用`SET`修改时，只对当前会话生效。
 
 **取值范围**：整型，1\~65535
 
@@ -244,7 +244,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**：设置GV_GRAPH索引构建可使用的NPU设备。设为`0`时，使用数据库进程可见的全部NPU设备。设为非零值时，按十进制位掩码选择设备，每个二进制位对应一张NPU卡。例如，`1`表示使用0号NPU，`3`表示使用0号和1号NPU，`15`表示使用0至3号NPU。
 
-该参数属于USERSET类型，并且仅支持单机部署。使用`SET`修改时，只对当前会话生效。
+该参数属于USERSET类型参数，并且仅支持单机部署。使用`SET`修改时，只对当前会话生效。
 
 **取值范围**：整型，0\~INT_MAX
 
@@ -260,7 +260,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**：设置一次GV_GRAPH索引构建最多可以使用的NPU显存。
 
-该参数属于USERSET类型，并且仅支持单机部署。使用`SET`修改时，只对当前会话生效。支持使用`MB`、`GB`等内存单位设置，例如`SET npu_device_max_mem = '8GB';`。
+该参数属于USERSET类型参数，并且仅支持单机部署。使用`SET`修改时，只对当前会话生效。支持使用`MB`、`GB`等内存单位设置，例如`SET npu_device_max_mem = '8GB';`。
 
 **取值范围**：2MB\~1TB
 
@@ -298,7 +298,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**： 选择精排的候选池范围，一般值越高，qps越低，但召回率越高。
 
-该参数支持[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t290c8f15953843db8d8e53d867cd893d)中对应方法一、二、三进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 浮点型，默认5，范围[1-1000]
 
@@ -308,7 +308,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**：设置是否对查询向量进行额外的标量量化，适当设置可以提升召回率。
 
-该参数仅支持[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t290c8f15953843db8d8e53d867cd893d)中对应方法三进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 整型，默认为8，范围[1-8]
 
@@ -318,7 +318,7 @@ keywords: [openGauss, DataVec向量引擎参数, 数据库参考, vector_buffers
 
 **参数说明**：如果是先构建索引再插入数据的场景，可以通过该参数设置触发延迟索引的数据行数。由于rabitq算法构建索引时需要一定的数据进行训练，如果无数据创建索引会影响向量查询召回率，可以通过该参数调整延迟索引的阈值条件。如果是先插入数据再构建索引则无需设置。默认1000，范围[1000-INX_MAX]
 
-该参数仅支持[表2](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t290c8f15953843db8d8e53d867cd893d)中对应方法三进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 整型，默认1000，范围[1000-20,0000,0000]
 
