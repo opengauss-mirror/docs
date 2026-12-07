@@ -7,7 +7,7 @@ DISTINCT关键字与SELECT语句一起使用，用于去除重复记录，只获
 ## 语法格式<a name="zh-cn_topic_0000001180098772_section1693783720369"></a>
 
 ```
-SELECT  DISTINCT [ ON ( expression [, ...] ) ] ]
+SELECT  DISTINCT [ ON ( expression [, ...] ) ]
 { * | [column, ...] }
 [ FROM from_item [, ...] ];
 ```

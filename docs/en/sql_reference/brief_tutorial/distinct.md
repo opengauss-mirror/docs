@@ -12,7 +12,7 @@ When there are multiple duplicate records in a table, the  **DISTINCT**  keyword
 ## Syntax<a name="en-us_topic_0000001180098772_section1693783720369"></a>
 
 ```
-SELECT  DISTINCT [ ON ( expression [, ...] ) ] ]
+SELECT  DISTINCT [ ON ( expression [, ...] ) ]
 { * | [column, ...] }
 [ FROM from_item [, ...] ];
 ```
