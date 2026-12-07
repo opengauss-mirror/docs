@@ -125,6 +125,8 @@ keywords: [openGauss, 发送端服务器, 数据库参考, max\_wal\_senders, wa
 
 **默认值**：off
 
+默认关闭时，逻辑复制槽不会通过该机制同步到备机。如果发布端切换后的新主机缺少订阅所用的逻辑复制槽，订阅会中断。切换前请启用槽同步，并按[订阅](../database_om_guide/subscriptions.md)中的步骤核对候选备机上的槽。
+
 ## logical_decode_options_default
 
 **参数说明**：指定逻辑解码启动时未指定解码选项的全局默认值。

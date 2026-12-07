@@ -14,8 +14,20 @@
 
 在一个订阅被删除并且重建时，同步信息会丢失。这意味着数据必须被重新同步。
 
-模式定义不会被复制，并且被发布的表必须在订阅者上存在。只有常规表可以成为复制的目标。例如，不能复制视图。
+应在订阅端预先创建被发布的表。DDL 默认不发布。对于后续结构变更，请参见 [CREATE PUBLICATION](../sql_reference/create_publication.md) 的 ddl 参数。只有常规表可以成为复制的目标。例如，不能复制视图。
 
 表在发布者和订阅者之间使用完全限定的表名进行匹配。不支持复制到订阅者上命名不同的表。
 
 表的列也通过名称匹配。订阅表中的列顺序不需要与发布表中的顺序一样。 列的数据类型也不需要一样，只要可以将数据的文本表示形式转换为目标类型即可。 例如，您可以从integer类型的列复制到bigint类型的列。 目标表还可以具有发布表中不存在的额外列。额外列都将使用目标表的定义中指定的默认值填充。
+
+## 发布端切换后的槽检查
+
+发布端切换主备前，应启用逻辑复制槽主备同步，并在候选备机通过 [pg_replication_slots](../database_reference/pg_replication_slots.md) 核对订阅使用的槽。`enable_slot_log` 默认关闭，启用后，在各发布端节点执行 `SHOW enable_slot_log;` 确认生效，并核对槽已同步。还应确认订阅端能连接到候选主机。
+
+如果切换后日志出现 `replication slot ... does not exist`，先在新主机核对槽名称和订阅连接信息。如果新主机缺少该槽，应评估能否从仍保留原槽且保有所需 WAL 的来源恢复。例如，旧主仍保留原槽及所需 WAL 时，可切回旧主后检查订阅是否追平。无法续接时，应核对发布端与订阅端的数据，在新主机上按 [CREATE SUBSCRIPTION](../sql_reference/create_subscription.md) 重新建立复制关系。重新初始化前，先处理订阅端已有数据，再根据同步方案设置 `copy_data`。单独新建同名槽不会继承原槽的复制进度。
+
+## 订阅端触发器和约束
+
+逻辑复制应用进程以 `session_replication_role = replica` 应用变更。默认启用方式的触发器（`ENABLE TRIGGER`）不会触发，`ENABLE REPLICA TRIGGER` 和 `ENABLE ALWAYS TRIGGER` 启用的触发器按各自的触发条件执行。默认外键检查由触发器执行，因此应用进程会跳过订阅端独有的默认外键检查。可以在订阅端用 `NOT EXISTS` 查询查找外键有值但缺少对应父表记录的行，并在发布端建立需要由写入端保证的外键约束。
+
+`CHECK` 和 `NOT NULL` 约束仍会检查复制写入。约束冲突会使应用进程反复重试同一事务，后续事务也会等待。请根据订阅端日志中的约束名称或列名定位冲突。如果约束只在订阅端定义，且业务允许复制这些行，可在订阅端调整约束，或按 [ALTER TABLE](../sql_reference/alter_table.md) 移除相应的 `CHECK` 或 `NOT NULL` 约束。修复后，可查看 [PG_STAT_SUBSCRIPTION](../database_reference/pg_stat_subscription.md) 并核对目标表，确认原事务已成功应用、后续变更继续同步。发布端随后提交的更正事务会排在原事务之后，无法解除原事务的阻塞。确需用 [ALTER SUBSCRIPTION](../sql_reference/alter_subscription.md) 的 `skiplsn` 恢复时，应确认对应的提交 LSN，并核对两端数据，因为该选项会跳过整笔事务。
