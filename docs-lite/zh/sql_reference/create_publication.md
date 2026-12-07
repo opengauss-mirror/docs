@@ -9,8 +9,8 @@
 - 如果既没有指定FOR TABLE，也没有指定FOR ALL TABLES， 那么这个发布就是以一组空表开始的，可以在后续添加表。
 - 创建发布不会开始复制。它只为未来的订阅者定义一个分组和过滤逻辑。 要创建一个发布，调用者必须拥有当前数据库的CREATE权限。（当然，系统管理员不需要这个检查。）
 - 要将表添加到发布中，调用者必须拥有该表的所有权。FOR ALL TABLES子句要求调用者是具有SYSADMIN权限用户。
-- 添加到发布UPDATE或DELETE操作的发布的表必须已经定义了REPLICA IDENTITY，否则将在这些表上禁止这些操作。
-- COPY ... FROM命令是作为INSERT操作发布的。不发布TRUNCATE和DDL操作。
+- 对于发布 UPDATE 或 DELETE 的表，若没有有效的复制标识，发布端会拒绝对应操作。有关设置方法，请参见[发布](../database_om_guide/publications.md)。
+- COPY ... FROM 命令作为 INSERT 操作发布。不发布 TRUNCATE 操作。DDL 默认不发布，可通过 ddl 参数发布受支持的 DDL。
 
 ## **语法格式**<a name="section52689257424"></a>
 
@@ -29,7 +29,7 @@ CREATE PUBLICATION name
 
 - **FOR TABLE**
 
-  指定要添加到发布的表的列表。 只有持久基表才能成为发布的一部分，临时表、非日志表、外表、MOT表、物化视图、常规视图不能被发布。
+  指定要添加到发布的表的列表。 只能显式添加符合发布条件的持久化行存基表。列存表、系统表、临时表、非日志表、外表、MOT 表、物化视图和普通视图不能加入发布。发布分区表时，请指定分区父表。
 
 - **FOR ALL TABLES**
 
