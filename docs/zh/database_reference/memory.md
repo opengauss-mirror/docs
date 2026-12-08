@@ -69,6 +69,18 @@ keywords: [openGauss, 内存, 数据库参考, memorypool\_enable, memorypool\_s
 >当该值设置不合理，即大于服务器物理内存，可能导致操作系统OOM问题。
 >若一台机器上部署多个数据库实例时，需要缩小相关配置。
 
+## disable\_memory\_stats<a name="disable_memory_stats"></a>
+
+**参数说明**：控制是否关闭查询执行时的内存上下文统计。
+
+该参数属于POSTMASTER类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
+
+**取值范围**：布尔型。`on` 表示关闭内存上下文统计，`off` 表示启用内存上下文统计。
+
+**默认值**：企业版为 `off`，轻量版为 `on`。
+
+**设置建议**：需要查看内存上下文统计信息时，设置为 `off`。希望减少查询执行时的统计开销，可设置为 `on`。
+
 ## enable\_cached\_size<a name="enable_cached_size"></a>
 
 **参数说明**：设置每个线程中每个内存上下文缓存链表可保留的内存上下文数量上限。默认规格和小规格内存上下文分别使用独立的缓存链表。该参数是整数计数，不是布尔开关，也不是缓存内存的字节数或整个实例的内存上限。
@@ -79,7 +91,7 @@ keywords: [openGauss, 内存, 数据库参考, memorypool\_enable, memorypool\_s
 
 **默认值**：100
 
-**使用限制**：缓存优化路径仅在`disable_memory_stats`为on、`enable_cached_size`大于0且构建未启用`ENABLE_MEMORY_CHECK`时用于普通内存上下文（STANDARD_CONTEXT）。`disable_memory_stats`默认为off，因此仅设置`enable_cached_size`不会启用该优化路径。
+**使用限制**：缓存优化路径仅在`disable_memory_stats`为on、`enable_cached_size`大于0且构建未启用`ENABLE_MEMORY_CHECK`时用于普通内存上下文（STANDARD_CONTEXT）。新安装时，`disable_memory_stats` 在企业版默认为 `off`，在轻量版默认为 `on`。
 
 **设置建议**：增大该值可增加内存上下文的复用机会，也可能增加线程保留的内存。请结合线程数量、内存余量和实际负载评估，不能将该值视为整个实例的缓存总量。
 

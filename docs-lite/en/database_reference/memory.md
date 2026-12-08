@@ -63,6 +63,18 @@ The value on the database node is determined based on the physical memory of the
 >[!WARNING]CAUTION 
 >If this parameter is set to a value greater than the physical memory of the server, the OS OOM problem may occur.
 
+## disable\_memory\_stats<a name="disable_memory_stats"></a>
+
+**Parameter description**: Controls whether to disable memory context statistics during query execution.
+
+This is a POSTMASTER parameter. Set it based on instructions provided in [Table 1](../database_administration_guide/reset_parameters.md#en-us_topic_0283137176_en-us_topic_0237121562_en-us_topic_0059777490_t91a6f212010f4503b24d7943aed6d846).
+
+**Value range**: Boolean. `on` disables memory context statistics, and `off` enables them.
+
+**Default value**: `off` in Enterprise Edition and `on` in Lite Edition.
+
+**Setting suggestions**: Set this parameter to `off` when you need memory context statistics. Set it to `on` to reduce the overhead of collecting these statistics during query execution.
+
 ## enable\_cached\_size<a name="enable_cached_size"></a>
 
 **Parameter description**: Specifies the maximum number of memory contexts retained in each per-thread context cache list. Default-sized and small-sized memory contexts use separate cache lists. This parameter is an integer count, not a Boolean switch, a cache size in bytes, or an instance-wide memory limit.
@@ -73,7 +85,7 @@ This is a POSTMASTER parameter. Set it based on instructions provided in [Table 
 
 **Default value**: **100**
 
-**Constraints**: The caching optimization path applies to standard memory contexts (STANDARD_CONTEXT) only when `disable_memory_stats` is **on**, `enable_cached_size` is greater than 0, and the build does not enable `ENABLE_MEMORY_CHECK`. Because `disable_memory_stats` is **off** by default, setting `enable_cached_size` alone does not enable this optimization path.
+**Constraints**: The caching optimization path applies to standard memory contexts (STANDARD_CONTEXT) only when `disable_memory_stats` is **on**, `enable_cached_size` is greater than 0, and the build does not enable `ENABLE_MEMORY_CHECK`. For new installations, `disable_memory_stats` defaults to `off` in Enterprise Edition and `on` in Lite Edition.
 
 **Setting suggestions**: A larger value can increase context reuse but may also increase memory retained by threads. Evaluate the thread count, available memory, and workload. This value is not an instance-wide cache limit.
 
