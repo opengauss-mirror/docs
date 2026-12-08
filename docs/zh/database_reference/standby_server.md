@@ -204,6 +204,18 @@ keywords: [openGauss, 备服务器, 数据库参考, hot\_standby, max\_standby\
 
 **默认值**：4
 
+## max_parallel_apply_workers_per_subscription
+
+**参数说明**：设置每个订阅可使用的 Parallel Apply Worker 最大数量。该参数用于 `streaming=parallel` 的订阅，并行 Worker 与订阅主应用线程、表同步 Worker 共同受 `max_logical_replication_workers` 总量限制。设置为 0 时，流式事务使用临时文件串行应用。
+
+该参数属于SIGHUP类型参数，修改配置并重新加载后生效，设置方法见[重设参数](../database_administration_guide/reset_parameters.md)。
+
+**取值范围**：整型，0~64。
+
+**默认值**：2。
+
+配置示例见[订阅端并行应用](../database_om_guide/subscriptions.md#parallel-apply)。
+
 ## max_sync_workers_per_subscription
 
 **参数说明**：订阅端每个订阅的tablesync worker线程的最大数量。

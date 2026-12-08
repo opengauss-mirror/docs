@@ -83,7 +83,7 @@ ALTER SUBSCRIPTION可以修改在CREATE SUBSCRIPTION中指定的订阅属性。
 
 - **SET \( subscription\_parameter \[= value\] \[, ... \] \)**
 
-  该子句修改原先由CREATE SUBSCRIPTION设置的参数。允许的选项是slot\_name和synchronous\_commit。
+  该子句修改原先由CREATE SUBSCRIPTION设置的参数。可修改的选项包括slot\_name、synchronous\_commit和streaming。
 
   - 如果创建订阅时设置enabled为false，则slot\_name将被强制设置为NONE，即空值，即使用户指定了slot\_name的值，复制槽也不存在。
   - 将enabled参数的值由false改为true，如果是第一次启用订阅，将会连接发布端创建复制槽，此时如果用户未指定slot\_name参数的值，则会使用默认值，即对应的订阅的名称。
@@ -116,6 +116,18 @@ ALTER SUBSCRIPTION可以修改在CREATE SUBSCRIPTION中指定的订阅属性。
 - **new\_name**
 
     订阅的新名称。
+
+## 修改流式模式
+
+`streaming` 可设置为 `off`、`on` 或 `parallel`，默认 `off`。`on` 使用临时文件串行应用流式事务，`parallel` 允许多个 Worker 并行应用不同的流式事务。修改后应用线程会重启并重新连接发布端，不会重新导入已有数据。连接两端均须支持流式逻辑复制，设置 `parallel` 时订阅端还需支持并行应用。
+
+```sql
+ALTER SUBSCRIPTION mysub SET (streaming=parallel);
+ALTER SUBSCRIPTION mysub SET (streaming=on);
+ALTER SUBSCRIPTION mysub SET (streaming=off);
+```
+
+流式事务的提交和回滚语义见[订阅](../database_om_guide/subscriptions.md#streaming-subscriptions)。
 
 ## 示例<a name="section985314309401"></a>
 

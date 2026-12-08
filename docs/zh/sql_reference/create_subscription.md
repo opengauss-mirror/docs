@@ -85,6 +85,18 @@ CREATE SUBSCRIPTION subscription_name
 
         该参数指定是否需要该订阅对应的发布端以二进制格式发送数据，为true表示需要以二进制发送，为false表示不以二进制格式而知以默认的文本格式发送。默认值false。
 
+    - **streaming (enum)**
+
+        指定流式事务的传输和应用方式，默认值为 `off`。可设置为 `off`、`on` 或 `parallel`，其中 `off`、`on` 也接受布尔值 `false`、`true`。
+
+        - `off`：发布端在事务提交后发送变更。
+        - `on`：发布端在逻辑解码内存达到 `logical_decoding_work_mem` 阈值、且事务具备流式输出条件时提前发送分片。订阅端先将分片写入临时文件，收到提交消息后应用变更。
+        - `parallel`：启用流式传输，并允许订阅端将不同的流式事务分配给多个 Parallel Apply Worker，在发布端事务提交前开始应用，按发布端提交顺序协调提交。每个订阅的并行 Worker 数量受 `max_parallel_apply_workers_per_subscription` 限制，同时受 `max_logical_replication_workers` 总量限制。Worker 不足或事务不满足并行条件时回退到临时文件串行应用；并行 Worker 的消息队列持续满载时，可通过临时文件传递后续变更。
+
+        收到回滚消息时，订阅端回滚对应事务或子事务的变更。
+
+        发布端尚未提交的变更不会提前在订阅端提交。发布端和订阅端均需使用支持流式逻辑复制的版本；设置 `parallel` 时，订阅端还需使用支持并行应用的版本并完成相应系统目录升级。配置和操作示例见[订阅](../database_om_guide/subscriptions.md#streaming-subscriptions)，Worker 参数见[备服务器](../database_reference/standby_server.md#max_parallel_apply_workers_per_subscription)。
+
     - **connect (boolean)**
 
         指定CREATE SUBSCRIPTION是否应该连接到发布者。设置为false会默认将enabled和copy\_data也设置为false。默认值true。

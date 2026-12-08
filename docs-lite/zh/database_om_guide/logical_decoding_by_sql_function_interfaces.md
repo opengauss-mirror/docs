@@ -75,3 +75,46 @@ openGauss可以通过调用SQL函数，进行创建、删除、推进逻辑复�
     
     (1 row)
     ```
+
+## 查看流式解码输出<a name="streaming-sql-decoding"></a>
+
+`mppdb_decoding`、`sql_decoding` 和 `test_decoding` 支持插件选项 `stream-changes`，默认关闭。它与订阅的 `streaming` 参数分别设置。以下以 `mppdb_decoding` 为例，需使用支持该功能的版本，并满足本章前提条件。使用 `sql_decoding` 或 `test_decoding` 前，请确认服务器已安装对应插件。
+
+1. 在测试库创建表和专用复制槽：
+
+   ```sql
+   CREATE TABLE stream_decode_demo (id integer PRIMARY KEY, payload text);
+   SELECT * FROM pg_create_logical_replication_slot('stream_demo_slot', 'mppdb_decoding');
+   ```
+
+2. 在另一个会话写入大事务，暂不提交：
+
+   ```sql
+   BEGIN;
+   INSERT INTO stream_decode_demo
+   SELECT i, repeat(md5(i::text), 32) FROM generate_series(1, 3000) i;
+   ```
+
+3. 回到解码会话，降低该会话的解码阈值并查看输出：
+
+   ```sql
+   SET logical_decoding_work_mem='64kB';
+   SELECT data FROM pg_logical_slot_peek_changes(
+       'stream_demo_slot', NULL, NULL,
+       'stream-changes', 'on', 'include-xids', 'on');
+   ```
+
+   WAL 已可读取且达到流式条件时，可看到 `stream_start` 消息、行变更和 `stream_stop` 消息。此时尚无 `stream_commit` 消息。
+
+4. 在写入会话执行 `COMMIT;`，再次执行第 3 步的查询，观察 `stream_commit` 消息。具体 XID 和分片数量随运行变化。
+5. 停止使用该槽后清理：
+
+   ```sql
+   SELECT pg_drop_replication_slot('stream_demo_slot');
+   DROP TABLE stream_decode_demo;
+   RESET logical_decoding_work_mem;
+   ```
+
+SQL 函数每次只处理本次调用范围内的 WAL，不会持续等待新变更，各次调用不共享持续解码上下文。若写入事务已经回滚，后一次调用可能不返回该事务的消息，不能据此要求一定看到 Abort。需连续观察回滚消息时，使用下述工具链接中的持续接收方式。`peek_changes` 不消费复制槽位置，重复调用会重复输出；需要持续接收时使用 [pg_recvlogical](https://docs.opengauss.org/zh/docs/latest/tool_and_commandreference/pg_recvlogical.html#streaming-output)。同一个复制槽不能被两个消费者同时使用。
+
+`sql_decoding` 的流式边界输出为 `-- STREAM START/STOP/COMMIT/ABORT` 等注释，不能把收到的 SQL 不加事务处理就直接执行。外部消费者须按顶层事务和子事务标识维护状态，仅在提交后确认事务，收到 Abort 时撤销对应变更，并处理重连后的重复输出。

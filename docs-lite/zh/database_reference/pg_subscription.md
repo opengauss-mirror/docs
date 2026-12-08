@@ -99,5 +99,7 @@
 <td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p13137204313538"><a name="p13137204313538"></a><a name="p13137204313538"></a>当订阅时指定选项matchddlowner为false时，该值为false，默认为true。该选项指示订阅端在应用DDL操作时，是否切换到DDL日志信息中指定owner用户。</p>
 </td>
 </tr>
+<tr><td>substreaming</td><td>boolean</td><td>是否允许发布端分批发送尚未提交的事务变更。streaming=on或parallel时为true，streaming=off时为false。</td></tr>
+<tr><td>subparallel</td><td>boolean</td><td>是否允许订阅端并行应用流式事务。streaming=parallel时为true，streaming=on或off时为false。实际并行度还受Worker数量和事务是否满足并行条件的限制。</td></tr>
 </tbody>
 </table>

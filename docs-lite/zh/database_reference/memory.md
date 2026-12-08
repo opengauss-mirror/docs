@@ -470,3 +470,20 @@ resilience_memory_reject_percent = '70,90'
 >
 > - 最大动态内存和已使用的动态内存可以通过gs_total_memory_detail视图查询获得，最大动态内存：max_dynamic_memory，已使用的动态内存：dynamic_used_memory。
 > - 该参数如果设置的百分比过小，则会频繁触发内存过载逃生流程，会使正在执行的会话被强制退出，新连接短时间接入失败，需要根据实际内存使用情况慎重设置。
+
+## logical_decoding_work_mem<a name="logical-decoding-work-mem"></a>
+
+**参数说明**：设置每个逻辑解码重排缓冲区使用的内存阈值。达到阈值时，满足流式输出条件的事务可以分片输出；否则可能将变更写入磁盘。该值不是单个事务大小或数据库总内存的上限。
+
+该参数属于USERSET类型，可在解码会话中使用 `SET`，也可在 `postgresql.conf` 中设置并重新加载配置。对于发布订阅或 `pg_recvlogical`，应配置发布端的解码连接；在业务写入会话中设置不会影响其他会话。
+
+**取值范围**：整型，最小值为64，未指定单位时为kB。
+
+**默认值**：64MB。
+
+```sql
+SHOW logical_decoding_work_mem;
+SET logical_decoding_work_mem='64MB';
+```
+
+流式输出的开关和使用方法见[逻辑解码概述](../database_om_guide/logical_decoding_overview.md)。
