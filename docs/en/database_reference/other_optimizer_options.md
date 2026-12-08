@@ -76,29 +76,35 @@ This parameter is a USERSET parameter. Set it based on instructions provided in 
 
 ## partition\_page\_estimation<a name="section10102161482912"></a>
 
-**Parameter description**: Determines whether to optimize the estimation of partitioned table page based on the pruning result.
+**Parameter description**: Controls how the optimizer uses partition pruning to estimate the number of data pages a scan will access.
 
 This parameter is a USERSET parameter. Set it based on instructions provided in [Table 1](../database_administration_guide/reset_parameters.md#en-us_topic_0283137176_en-us_topic_0237121562_en-us_topic_0059777490_t91a6f212010f4503b24d7943aed6d846).
 
 **Value range**: Boolean
 
-- **on** indicates that the pruning result is used to optimize the page estimation.
-- **off** indicates that the pruning result is not used to optimize the page estimation.
+- **on** uses the partitions selected by pruning to estimate page counts. For a single-level RANGE, INTERVAL, LIST, or HASH partitioned table, when the estimate is derived from the page count for the entire table, the optimizer scales it by the fraction of partitions selected. For a subpartitioned table, it uses the fraction of all subpartitions selected.
+- **off** uses the previous page estimation rules. If the top-level partitioning method is RANGE, the optimizer can still scale the page count by the fraction of top-level partitions selected.
 
-**Default value:** **off**
+**Default value**: **on**
+
+>[!TIP]NOTICE
+> Starting with openGauss 8.0.0-RC1, new installations default to **on**. Earlier versions default to **off**. An OM upgrade from an earlier version preserves the pre-upgrade setting.
 
 ## partition\_iterator\_elimination<a name="section1835112382920"></a>
 
-**Parameter description**: Determines whether to eliminate the partition iteration operator to improve execution efficiency when the partition pruning result of a partitioned table is a partition.
+**Parameter description**: Controls whether the optimizer removes the `Partition Iterator` from a partition scan plan.
 
 This parameter is a USERSET parameter. Set it based on instructions provided in [Table 1](../database_administration_guide/reset_parameters.md#en-us_topic_0283137176_en-us_topic_0237121562_en-us_topic_0059777490_t91a6f212010f4503b24d7943aed6d846).
 
 **Value range**: Boolean
 
-- **on** indicates that the partition iteration operator is eliminated.
-- **off** indicates that the partition iteration operator is not eliminated.
+- **on** removes the iterator when the underlying scan supports direct partition access and the optimizer can determine at planning time that only one partition needs to be scanned. For a single-level partitioned table, pruning must select one partition. For a subpartitioned table, pruning must select one parent partition and one subpartition within it. If several subpartitions of that parent must be scanned, the plan retains the iterator.
+- **off** keeps the iterator in plans that use one. The iterator drives the underlying scan even when pruning selects a single partition.
 
-**Default value:** **off**
+**Default value**: **on**
+
+>[!TIP]NOTICE
+> Starting with openGauss 8.0.0-RC1, new installations default to **on**. Earlier versions default to **off**. An OM upgrade from an earlier version preserves the pre-upgrade setting.
 
 ## enable\_functional\_dependency<a name="section524961417313"></a>
 
