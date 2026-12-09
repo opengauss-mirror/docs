@@ -613,3 +613,129 @@ keywords: [openGauss, 附录, 特性描述]
 </tr>
 </tbody>
 </table>
+
+**表 7**  故障树（case\_op\_kb）
+
+<a name="table158089152716"></a>
+<table><thead align="left"><tr id="row168086152710"><th class="cellrowborder" valign="top" width="33.33333333333333%" id="mcps1.2.4.1.1"><p id="p10808131132713"><a name="p10808131132713"></a><a name="p10808131132713"></a>属性</p>
+</th>
+<th class="cellrowborder" valign="top" width="33.33333333333333%" id="mcps1.2.4.1.2"><p id="p168089119279"><a name="p168089119279"></a><a name="p168089119279"></a>描述</p>
+</th>
+<th class="cellrowborder" valign="top" width="33.33333333333333%" id="mcps1.2.4.1.3"><p id="p280841142717"><a name="p280841142717"></a><a name="p280841142717"></a>类型</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row68088192716"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p38081111276"><a name="p38081111276"></a><a name="p38081111276"></a>inspection</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p180817118273"><a name="p180817118273"></a><a name="p180817118273"></a>故障名称</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p9808111112711"><a name="p9808111112711"></a><a name="p9808111112711"></a>text</p>
+</td>
+</tr>
+<tr id="row14808111142719"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p108081117277"><a name="p108081117277"></a><a name="p108081117277"></a>procedure_name</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p138081311271"><a name="p138081311271"></a><a name="p138081311271"></a>诊断方案名称</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p88081212271"><a name="p88081212271"></a><a name="p88081212271"></a>text</p>
+</td>
+</tr>
+<tr id="row15809171102719"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p580916112272"><a name="p580916112272"></a><a name="p580916112272"></a>steps</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p780921182719"><a name="p780921182719"></a><a name="p780921182719"></a>后续操作</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p128091415278"><a name="p128091415278"></a><a name="p128091415278"></a>text</p>
+</td>
+</tr>
+<tr id="row353892932812"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p45381529152813"><a name="p45381529152813"></a><a name="p45381529152813"></a>inspection_vector</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p12538112917287"><a name="p12538112917287"></a><a name="p12538112917287"></a>故障名称向量</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p7538729162811"><a name="p7538729162811"></a><a name="p7538729162811"></a>floatvector(1024)</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+**表 8**  基础运维知识库（gs\_ops\_knowledge）
+
+<a name="table4896105674116"></a>
+<table><thead align="left"><tr id="row118963562415"><th class="cellrowborder" valign="top" width="33.33333333333333%" id="mcps1.2.4.1.1"><p id="p58964560416"><a name="p58964560416"></a><a name="p58964560416"></a>属性</p>
+</th>
+<th class="cellrowborder" valign="top" width="33.33333333333333%" id="mcps1.2.4.1.2"><p id="p118961956114114"><a name="p118961956114114"></a><a name="p118961956114114"></a>描述</p>
+</th>
+<th class="cellrowborder" valign="top" width="33.33333333333333%" id="mcps1.2.4.1.3"><p id="p6896115664116"><a name="p6896115664116"></a><a name="p6896115664116"></a>类型</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row7896135610415"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p188961556124115"><a name="p188961556124115"></a><a name="p188961556124115"></a>uuid</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p6896105694110"><a name="p6896105694110"></a><a name="p6896105694110"></a>经验片段唯一标识</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p208963566414"><a name="p208963566414"></a><a name="p208963566414"></a>text</p>
+</td>
+</tr>
+<tr id="row128961656114116"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p489618563414"><a name="p489618563414"></a><a name="p489618563414"></a>ds_id</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p14896135654115"><a name="p14896135654115"></a><a name="p14896135654115"></a>数据源id</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p789685617417"><a name="p789685617417"></a><a name="p789685617417"></a>integer[]</p>
+</td>
+</tr>
+<tr id="row489655624118"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p1189665674119"><a name="p1189665674119"></a><a name="p1189665674119"></a>name</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p13896195611419"><a name="p13896195611419"></a><a name="p13896195611419"></a>故障名称</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p98964569415"><a name="p98964569415"></a><a name="p98964569415"></a>text</p>
+</td>
+</tr>
+<tr id="row188961756134118"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p1989655604112"><a name="p1989655604112"></a><a name="p1989655604112"></a>source</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p489655664118"><a name="p489655664118"></a><a name="p489655664118"></a>文档来源</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p14896056184114"><a name="p14896056184114"></a><a name="p14896056184114"></a>text</p>
+</td>
+</tr>
+<tr id="row13896125684116"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p128966564418"><a name="p128966564418"></a><a name="p128966564418"></a>content</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p38962056124116"><a name="p38962056124116"></a><a name="p38962056124116"></a>额外说明</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p1289655624114"><a name="p1289655624114"></a><a name="p1289655624114"></a>text</p>
+</td>
+</tr>
+<tr id="row148961756204117"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p128971656144114"><a name="p128971656144114"></a><a name="p128971656144114"></a>metrics</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p1589713563413"><a name="p1589713563413"></a><a name="p1589713563413"></a>相关指标</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p44774168484"><a name="p44774168484"></a><a name="p44774168484"></a>text[]</p>
+</td>
+</tr>
+<tr id="row10897756134112"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p17897556154116"><a name="p17897556154116"></a><a name="p17897556154116"></a>steps</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p138971560417"><a name="p138971560417"></a><a name="p138971560417"></a>诊断步骤</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p1689745624111"><a name="p1689745624111"></a><a name="p1689745624111"></a>text</p>
+</td>
+</tr>
+<tr id="row18975569416"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p18897356124119"><a name="p18897356124119"></a><a name="p18897356124119"></a>reasons</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p15897165618410"><a name="p15897165618410"></a><a name="p15897165618410"></a>故障原因</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p889717561414"><a name="p889717561414"></a><a name="p889717561414"></a>jsonb</p>
+</td>
+</tr>
+<tr id="row7897056134113"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p11897856184116"><a name="p11897856184116"></a><a name="p11897856184116"></a>solution</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p1489755618417"><a name="p1489755618417"></a><a name="p1489755618417"></a>解决方案</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p17897356144116"><a name="p17897356144116"></a><a name="p17897356144116"></a>text</p>
+</td>
+</tr>
+<tr id="row1089795694111"><td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.1 "><p id="p1689735604119"><a name="p1689735604119"></a><a name="p1689735604119"></a>name_vector</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.2 "><p id="p3897656124112"><a name="p3897656124112"></a><a name="p3897656124112"></a>故障名称向量</p>
+</td>
+<td class="cellrowborder" valign="top" width="33.33333333333333%" headers="mcps1.2.4.1.3 "><p id="p1395412313492"><a name="p1395412313492"></a><a name="p1395412313492"></a>floatvector(1024)</p>
+</td>
+</tr>
+</tbody>
+</table>
