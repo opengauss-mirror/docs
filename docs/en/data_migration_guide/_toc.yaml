@@ -1,7 +1,7 @@
 label: Data Migration Guide
 isManual: true
 sections:
-  - label: MySQL迁移
+  - label: MySQL Migration
     sections:
       - label: B-compatible Description
         href: ./mysql_compatible_description.md
