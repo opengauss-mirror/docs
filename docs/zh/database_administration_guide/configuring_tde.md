@@ -14,7 +14,7 @@ openGauss支持两种密钥管理方式，通过GUC参数tde\_key\_provider选�
 - KMS方式（默认）：对接华为云KMS服务，由KMS托管根密钥和主密钥。
 - 内生国密方式（SDF）：通过GM/T 0018标准的SDF接口调用服务器内置的国密密码模块（鲲鹏TEE），由密码模块保护密钥并执行SM4运算，无需外置加密卡，也无需对接外部KMS。
 
-内生国密方式的特性说明和约束请参考[透明数据加密支持内生国密](../characteristic_description/resource_pooling_transparent_data_encryption.md)。
+内生国密方式的特性说明和约束请参考[透明数据加密支持内生国密](https://docs.opengauss.org/zh/docs/latest/resource_pooling/resource_pooling_transparent_data_encryption.html)。
 
 ## 前提条件<a name="section756657103117"></a>
 

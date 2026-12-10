@@ -275,7 +275,7 @@ keywords: [openGauss, 特性概览, 特性描述, 高性能, 高可用]
         <td><a href="https://docs.opengauss.org/zh/docs/latest/resource_pooling/feature_enhancement.html">DSS功能增强</a></td>
     </tr>
     <tr>
-        <td><a href="./resource_pooling_operator_offloading.md">资源池化算子卸载</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/latest/resource_pooling/resource_pooling_operator_offloading.html">资源池化算子卸载</a></td>
     </tr>
     <tr>
         <td><a href="https://docs.opengauss.org/zh/docs/latest/resource_pooling/resource_pooling_active_standby_dual_cluster_dr.html">资源池化主备双集群容灾</a></td>
@@ -296,13 +296,10 @@ keywords: [openGauss, 特性概览, 特性描述, 高性能, 高可用]
         <td><a href="https://docs.opengauss.org/zh/docs/latest/resource_pooling/ub_transaction_snapshot_acceleration_introduction.html">事务快照UB访问加速特性简介</a></td>
     </tr>
     <tr>
-        <td><a href="./resource_pooling_multi_machine_parallelism.md">资源池化多机并行</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/latest/resource_pooling/resource_pooling_multi_machine_parallelism.html">资源池化多机并行</a></td>
     </tr>
     <tr>
-        <td><a href="./resource_pooling_ub_memory_semantic_acceleration.md">资源池化灵衢内存语义加速</a></td>
-    </tr>
-    <tr>
-        <td><a href="./resource_pooling_transparent_data_encryption.md">透明数据加密支持内生国密</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/latest/resource_pooling/resource_pooling_transparent_data_encryption.html">透明数据加密支持内生国密</a></td>
     </tr>
     <tr>
         <td><a href="https://docs.opengauss.org/zh/docs/latest/resource_pooling/gs_collector_adaptation_resource_pooling.html">资源池化可维护性增强</a></td>
@@ -349,7 +346,7 @@ keywords: [openGauss, 特性概览, 特性描述, 高性能, 高可用]
         <td><a href="https://docs.opengauss.org/zh/docs/latest/datavec/mcp.html">openGauss MCP </a></td>
     </tr>
     <tr>
-        <td><a href="./low_memory_disk_retrieval.md">超低内存磁盘检索</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/latest/datavec/low_memory_disk_retrieval.html">超低内存磁盘检索</a></td>
     </tr>
 </table>
 
