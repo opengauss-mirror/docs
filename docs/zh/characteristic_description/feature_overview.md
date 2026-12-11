@@ -275,7 +275,7 @@ keywords: [openGauss, 特性概览, 特性描述, 高性能, 高可用]
         <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/feature_enhancement.html">DSS功能增强</a></td>
     </tr>
     <tr>
-        <td><a href="./resource_pooling_operator_offloading.md">资源池化算子卸载</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/resource_pooling_operator_offloading.html">资源池化算子卸载</a></td>
     </tr>
     <tr>
         <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/resource_pooling_active_standby_dual_cluster_dr.html">资源池化主备双集群容灾</a></td>
@@ -290,7 +290,7 @@ keywords: [openGauss, 特性概览, 特性描述, 高性能, 高可用]
         <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/cm_syssentry_fault_detection.html">CM SysSentry故障检测</a></td>
     </tr>
     <tr>
-        <td><a href="./cms_disk_usage_readonly_protection.md">CMS磁盘阈值管理检测</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/cms_disk_usage_readonly_protection.html">CMS磁盘阈值管理检测</a></td>
     </tr>
     <tr>
         <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/mes_ub_shared_memory_communication_optimization.html">MES灵衢内存语义通信优化</a></td>
@@ -299,10 +299,10 @@ keywords: [openGauss, 特性概览, 特性描述, 高性能, 高可用]
         <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/ub_transaction_snapshot_acceleration_introduction.html">事务快照UB访问加速特性简介</a></td>
     </tr>
     <tr>
-        <td><a href="./resource_pooling_multi_machine_paralleism.md">资源池化多机并行</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/resource_pooling_multi_machine_parallelism.html">资源池化多机并行</a></td>
     </tr>
     <tr>
-        <td><a href="./resource_pooling_ub_memory_semantic_acceleration.md">资源池化灵衢内存语义加速</a></td>
+        <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/resource_pooling_ub_memory_semantic_acceleration.html">资源池化灵衢内存语义加速</a></td>
     </tr>
     <tr>
         <td><a href="https://docs.opengauss.org/zh/docs/7.0.0/resource_pooling/gs_collector_adaptation_resource_pooling.html">资源池化可维护性增强</a></td>
