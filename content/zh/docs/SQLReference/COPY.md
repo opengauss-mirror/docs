@@ -14,7 +14,29 @@ COPY FROM从一个文件拷贝数据到一个表，COPY TO把一个表的数据�
 ## 注意事项<a name="zh-cn_topic_0283136676_zh-cn_topic_0237122096_zh-cn_topic_0059778766_sc996fd2c14664963bae3e1e0ce655441"></a>
 
 -   初始用户可以执行COPY FROM FILENAME或COPY TO FILENAME命令，不受enable\_copy\_server\_files参数及下述敏感文件访问限制。
+
+    >![](public_sys-resources/icon-note.png) **说明：**
+    >
+    >初始用户仅用于数据库管理。请为生产环境中的业务应用创建独立账号，并仅授予业务所需的权限。详情请参见[权限管理](../SecHarden/权限管理.md)。
+
 -   对于非初始用户，当参数enable\_copy\_server\_files关闭时，禁止执行上述命令；当该参数打开时，只允许具有SYSADMIN权限的用户或继承了内置角色gs\_role\_copy\_files权限的用户执行，但仍禁止这些用户对数据库配置文件、密钥文件、证书文件和审计日志执行上述命令，以防止用户越权查看或修改敏感文件。
+
+    目标路径的文件名包含受保护的名称或命名标记时，数据库拒绝执行COPY。允许使用的目录由 `safe_data_path` 单独控制，文件属主和访问权限由操作系统管理。
+
+    -   **配置文件**按本实例的[主配置文件、客户端认证文件和用户映射文件](../DatabaseReference/文件位置.md)的文件名以及内置的安全和运维配置文件名识别。配置的外部PID文件也在保护范围内。
+    -   **密钥文件**按本实例的SSL私钥、Kerberos服务端密钥表的文件名识别。密钥密文文件和随机数文件按各自的命名标记识别。
+    -   **证书文件**按本实例的[SSL证书、CA证书和证书吊销列表](../DatabaseReference/安全和认证_postgresql-conf.md)的文件名识别。支持双证书的构建还会匹配配置的加密证书和加密私钥文件名。
+    -   **审计日志**按文件名中的审计标记识别，例如数据库生成的 `0_adt`。管理员可通过 `audit_directory` 确认当前实例的[审计日志目录](../DatabaseReference/审计开关.md)。
+
+    执行上述命令报错时，可根据错误信息进行检查。
+
+    -   提示 `COPY to or from a file is prohibited for security concerns` 时，执行 `SHOW enable_copy_server_files;` 查看服务端文件COPY是否开启。
+    -   提示 `Filename must be under the safe_data_path` 时，执行 `SHOW safe_data_path;` 查看允许使用的目录。
+    -   提示 `must be system admin or a member of the gs_role_copy_files role` 时，检查当前用户是否具有SYSADMIN权限或属于gs_role_copy_files角色。
+    -   提示 `do not support system admin to COPY to` 或 `do not support system admin to COPY from`（SQLSTATE `42602`）时，表示目标文件命中了上述保护规则。仅继承gs_role_copy_files角色的非管理员用户也会收到包含 `system admin` 的提示。
+    -   提示 `could not open file` 并伴随 `Permission denied` 时，检查运行数据库的操作系统用户对文件及其所在目录的访问权限。
+
+-   开启 `audit_enabled` 且当前连接启用[COPY审计](../DatabaseReference/操作审计.md)（如已开启 `audit_copy_exec`）时，成功的COPY操作会产生 `copy_from` 或 `copy_to` 记录，包括初始用户执行的操作。权限检查失败时不会产生这两类成功记录。查询方法请参见[查看审计结果](../DatabaseAdministrationGuide/查看审计结果.md)。
 -   COPY只能用于表，不能用于视图。
 -   COPY TO需要读取的表的select权限，copy from需要插入的表的insert权限。
 -   如果声明了一个字段列表，COPY将只在文件和表之间拷贝已声明字段的数据。如果表中有任何不在字段列表里的字段，COPY FROM将为那些字段插入缺省值。
@@ -681,5 +703,19 @@ openGauss=# COPY tpcds.ship_mode_t1 FROM '/home/omm/ds_ship_mode.dat' FIXED FORM
 
 --删除tpcds.ship_mode_t1。
 openGauss=# DROP TABLE tpcds.ship_mode_t1;
+
+--管理员可查询本实例配置的文件位置及审计目录。结果仅包含当前构建支持的参数。
+openGauss=# SELECT name, setting
+FROM pg_settings
+WHERE name IN ('config_file', 'hba_file', 'ident_file', 'external_pid_file',
+               'ssl_key_file', 'krb_server_keyfile', 'ssl_cert_file', 'ssl_ca_file',
+               'ssl_crl_file', 'ssl_enc_cert_file', 'ssl_enc_key_file', 'audit_directory')
+ORDER BY name;
+
+--具有审计查看权限的用户可在执行COPY的实例上查询最近一小时的COPY记录。
+openGauss=# SELECT time, username, type, result
+FROM pg_query_audit(current_timestamp - interval '1 hour', current_timestamp)
+WHERE type IN ('copy_from', 'copy_to')
+ORDER BY time DESC;
 ```
 
