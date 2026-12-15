@@ -13,6 +13,8 @@ sections:
     href: ./springdatajpa_development.md
   - label: 基于HikariCP开发
     href: ./hikaricp_development.md
+  - label: 基于Tomcat JDBC Pool开发
+    href: ./tomcat_jdbc_development.md
   - label: 基于Mybatis开发
     href: ./mybatis_development.md
   - label: 基于 GORM 开发
