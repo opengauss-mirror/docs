@@ -9,7 +9,29 @@
 ## Precautions<a name="en-us_topic_0283136676_en-us_topic_0237122096_en-us_topic_0059778766_sc996fd2c14664963bae3e1e0ce655441"></a>
 
 - The initial user is allowed to run the  **COPY FROM FILENAME**  or  **COPY TO FILENAME**  statement and is not subject to the  **enable\_copy\_server\_files**  parameter or the sensitive file access restrictions described below.
+
+  >[!NOTE]NOTE
+  >
+  >Use the initial user only for database administration. Give production applications a dedicated account with only the privileges they require. For details, see [Initial User](../database_administration_guide/administrators.md#en-us_topic_0283136784_en-us_topic_0237121100_section41994915210).
+
 - Users other than the initial user are prohibited from running these statements when the  **enable\_copy\_server\_files**  parameter is disabled. When this parameter is enabled, only users with the  **SYSADMIN**  permission or users who inherit the  **gs\_role\_copy\_files**  permission of the built-in role are allowed to run these statements. These users are still prohibited from running these statements on database configuration files, key files, certificate files, and audit logs to prevent unauthorized users from viewing or modifying sensitive files.
+
+  The database rejects COPY when the file name in the target path contains a protected name or naming marker. The `safe_data_path` parameter separately controls which directories can be used. The operating system manages file ownership and access permissions.
+
+  - For **configuration files**, the database checks the names of the instance's [main configuration, client authentication, and user name map files](../database_reference/file_location.md), as well as built-in names for security and management configuration files. It also covers the configured external PID file.
+  - For **key files**, the database checks the names of the configured SSL private key and Kerberos server keytab, as well as the naming patterns for files that store key ciphertext and random data.
+  - For **certificate files**, the database checks the names of the configured [SSL certificate, CA certificate, and certificate revocation list](../database_reference/security_and_authentication_postgresql_conf.md). Builds that support dual certificates also check the configured encryption certificate and private key file names.
+  - For **audit logs**, the database checks the marker in audit log names such as `0_adt`. Administrators can use `audit_directory` to locate the instance's [audit log directory](../database_reference/audit_switch.md).
+
+  If a command fails, check the error message.
+
+  - For `COPY to or from a file is prohibited for security concerns`, run `SHOW enable_copy_server_files;` to check whether server-side file COPY is enabled.
+  - For `Filename must be under the safe_data_path`, run `SHOW safe_data_path;` to check the allowed directories.
+  - For `must be system admin or a member of the gs_role_copy_files role`, check whether the current user has the **SYSADMIN** privilege or is a member of the **gs_role_copy_files** role.
+  - The messages `do not support system admin to COPY to` and `do not support system admin to COPY from` (SQLSTATE `42602`) indicate that the target file matched a protection rule. The same `system admin` wording appears for a non-administrator who inherits only the **gs_role_copy_files** role.
+  - For `could not open file` with `Permission denied`, check the operating system permissions of the database service account on the file and its directory.
+
+- When `audit_enabled` is on and [COPY auditing](../database_reference/operation_auditing.md) is enabled for the connection (for example, through `audit_copy_exec`), a successful COPY generates a `copy_from` or `copy_to` record, including when the initial user runs the command. A failed permission check does not generate either success record. For details, see [Querying Audit Results](../database_administration_guide/querying_audit_results.md).
 - **COPY**  applies only to tables but not views.
 - **COPY TO**  requires the select permission on the table to be read, and  **COPY FROM**  requires the insert permission on the table to be inserted.
 - If a list of columns is specified,  **COPY**  copies only the data of the specified columns between the file and the table. If a table has any columns that are not in the column list,  **COPY FROM**  inserts default values for those columns.
@@ -666,4 +688,18 @@ openGauss=# COPY tpcds.ship_mode_t1 FROM '/home/omm/ds_ship_mode.dat' FIXED FORM
 
 -- Delete the tpcds.ship_mode_t1 table.
 openGauss=# DROP TABLE tpcds.ship_mode_t1;
+
+-- As an administrator, check the configured file locations and audit directory. The result includes only settings available in this build.
+openGauss=# SELECT name, setting
+FROM pg_settings
+WHERE name IN ('config_file', 'hba_file', 'ident_file', 'external_pid_file',
+               'ssl_key_file', 'krb_server_keyfile', 'ssl_cert_file', 'ssl_ca_file',
+               'ssl_crl_file', 'ssl_enc_cert_file', 'ssl_enc_key_file', 'audit_directory')
+ORDER BY name;
+
+-- As a user with permission to view audit records, query the last hour of COPY activity on this instance.
+openGauss=# SELECT time, username, type, result
+FROM pg_query_audit(current_timestamp - interval '1 hour', current_timestamp)
+WHERE type IN ('copy_from', 'copy_to')
+ORDER BY time DESC;
 ```
