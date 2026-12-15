@@ -13,7 +13,7 @@ keywords: [openGauss, DataVec Vector Engine Parameters, database reference, hnsw
 
 This parameter can only be set using method 3 in [Table 1](../database_administration_guide/reset_parameters.md).
 
-**Value range**: Integer type, 1–1000
+**Value range**: Integer type, 1–1000000
 
 **Setting recommendation**: During HNSW index scan, the number of SQL results is limited by `Limit`. `hnsw_ef_search` specifies the initial scan set size. If data of the required `Limit` size is not obtained, `hnsw_ef_search` is automatically expanded to continue scanning. This value can be set within the value range.
 
@@ -144,11 +144,11 @@ This parameter belongs to the USERSET type parameter and takes effect only for t
 
 ## rbq_refinek<a name="section14941640131"></a>
 
-**Parameter description**: Selects the candidate pool range for refined ranking. Generally, a higher value results in lower QPS but higher recall rate.
+**Parameter description**: Selects the candidate pool range for refined ranking. A value of `0` disables refined ranking. When a refinement mode is configured for the index and the scan receives a valid `LIMIT`, values greater than 0 and up to 1000 (such as 0.5) enable refined ranking. Generally, a higher value results in lower QPS but higher recall rate.
 
 This parameter supports setting through methods 1, 2, and 3 in [Table 2](../database_administration_guide/reset_parameters.md).
 
-**Value range**: floating-point type. The default value is 5, and the range is [1-1000].
+**Value range**: floating-point type. The default value is 5, and the range is [0-1000].
 
 **Default value**: 5.0
 
