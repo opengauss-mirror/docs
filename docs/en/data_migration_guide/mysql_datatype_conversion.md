@@ -10,7 +10,7 @@ keywords: [openGauss, Data Type Comparison Between MySQL and openGauss, data mig
 Note that the MySQL data types listed below refer to the data_type in information_schema.COLUMNS, not column_type. For example, for a column_type of int unsigned, its data_type is actually int. For a column_type of float(5,2), its data_type is actually float.
 
 Whether the char(1) type can successfully insert a Chinese character depends on the database mode. When the database is in B mode (with the dolphin plugin loaded), char(1) can successfully insert one Chinese character; when the database is in A mode, inserting one Chinese character will fail.
-For openGauss B-mode database data type reference, see: https://docs.opengauss.org/en/
+For openGauss B-mode database data type reference, see: <https://docs.opengauss.org/en/>
 
 | MySQL | openGauss | Remarks |
 |-------|-----------|---------|
