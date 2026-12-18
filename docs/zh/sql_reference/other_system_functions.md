@@ -3921,7 +3921,7 @@ keywords: [openGauss, 其他系统函数, SQL参考]
 
 - set\_hashbucket\_info
 
-    描述：设置哈希桶信息。
+    描述：设置哈希桶信息。从 openGauss 8.0.0-RC1 起，单机模式下不再支持调用该函数。
 
     参数：text
 
