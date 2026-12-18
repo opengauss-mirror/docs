@@ -153,3 +153,4 @@ keywords: [openGauss, 锁管理, 数据库参考, deadlock\_timeout, lockwait\_t
 - CSNLOG\_PART：512
 - LOG2\_LOCKTABLE\_PART：4
 - TWOPHASE\_PART：1
+- FASTPATH\_PART：20

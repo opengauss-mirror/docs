@@ -137,8 +137,8 @@ This parameter is a POSTMASTER parameter. Set it based on instructions provided 
 
 **Default value**:
 
-- **CLOG\_PART**:  **1**
-- **CSNLOG\_PART**:  **1**
+- **CLOG\_PART**:  **256**
+- **CSNLOG\_PART**:  **512**
 - **LOG2\_LOCKTABLE\_PART**:  **4**
 - **TWOPHASE\_PART**:  **1**
 - **FASTPATH\_PART**:  **20**
