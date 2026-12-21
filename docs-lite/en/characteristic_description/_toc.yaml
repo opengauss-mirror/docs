@@ -132,11 +132,35 @@ sections:
       - label: openGauss Installation in openEuler in One-Click Mode
         href: ./opengauss_installation_in_openeuler_in_one_click_mode.md
       - label: Advanced Package
-        sections: 
+        sections:
+          - label: gms_output
+            href: ./gms_output_tool_package.md
+          - label: gms_profiler
+            href: ./gms_profiler_advanced_package.md
+          - label: gms_stats
+            href: ./gms_stats_advanced_package.md
+          - label: gms_i18n
+            href: ./gms_i18n_advanced_package.md  
+          - label: gms_sql
+            href: ./gms_sql_advanced_package.md 
+          - label: gms_tcp
+            href: ./gms_tcp_advanced_package.md
           - label: gms_compress
-            href: ./gms_compress_advanced_package.md   
+            href: ./gms_compress_advanced_package.md
+          - label: gms_inaddr
+            href: ./gms_inaddr_advanced_package.md
+          - label: gms_utility
+            href: ./gms_utility_advanced_package.md
+          - label: gms_raw
+            href: ./gms_raw_advanced_package.md
+          - label: gms_match
+            href: ./gms_match_advanced_package.md
           - label: gms_assert
             href: ./gms_assert_advanced_package.md
+          - label: gms_debug
+            href: ./gms_debug_advanced_package.md       
+          - label: gms_xmlparser
+            href: ./gms_xmlparser_advanced_package.md
   - label: Application Development Interfaces
     sections:
       - label: Standard Development Interfaces
