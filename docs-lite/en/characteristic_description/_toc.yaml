@@ -45,6 +45,8 @@ sections:
         href: ./parallel_logical_decoding.md
       - label: Global SysCache
         href: ./global_syscache.md
+      - label: Global PlanCache
+        href: ./global_plancache.md
   - label: Maintainability
     sections:
       - label: Gray Upgrade
@@ -129,6 +131,12 @@ sections:
         href: ./data_compression_in_oltp_scenarios.md
       - label: openGauss Installation in openEuler in One-Click Mode
         href: ./opengauss_installation_in_openeuler_in_one_click_mode.md
+      - label: Advanced Package
+        sections: 
+          - label: gms_compress
+            href: ./gms_compress_advanced_package.md   
+          - label: gms_assert
+            href: ./gms_assert_advanced_package.md
   - label: Application Development Interfaces
     sections:
       - label: Standard Development Interfaces
