@@ -279,6 +279,8 @@ sections:
             href: ./adaptive_plan_selection.md
       - label: OGAI
         href: ./ogai.md
+      - label: oGMemory
+        href: ./ogmemory.md
   - label: Tool Chain
     sections:
       - label: MySQL Migration Tool gs_rep_portal
