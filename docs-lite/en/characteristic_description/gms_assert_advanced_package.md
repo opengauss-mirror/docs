@@ -8,7 +8,7 @@ This feature has been available since openGauss 7.0.0-RC1.
 
 ## Introduction
 
-This feature implements the [GMS_ASSERT Advanced Package](../extension_reference/gms_stats.md), which is used to validate the properties of input values.
+This feature implements the [GMS_ASSERT Advanced Package](https://atomgit.com/opengauss/openGauss-server/blob/master/docs/en/extension_reference/gms_stats.md), which is used to validate the properties of input values.
 
 ## Customer Benefits
 
