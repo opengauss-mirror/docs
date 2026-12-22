@@ -234,7 +234,9 @@ sections:
           - label: gms_assert
             href: ./gms_assert_advanced_package.md
           - label: gms_debug
-            href: ./gms_debug_advanced_package.md       
+            href: ./gms_debug_advanced_package.md
+          - label: gms_lob_advanced_package
+            href: ./gms_lob_advanced_package.md       
           - label: gms_xmlparser
             href: ./gms_xmlparser_advanced_package.md
   - label: Application Development Interfaces
