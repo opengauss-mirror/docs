@@ -5,13 +5,24 @@ keywords: [openGauss, 两地三中心跨Region容灾, 数据库管理, 可获得
 
 # 两地三中心跨Region容灾
 
+## 方案速览
+
+| 项 | 说明 |
+|----|------|
+| 适用场景 | 跨地域容灾，主机房极端灾难时备机房可接管 |
+| 中心数 | 典型两地三中心；亦支持仅两中心的双集群部署 |
+| 集群形态 | 双集群（流式容灾） |
+| 复制方式 | 基于流式复制（`gs_sdr`） |
+| 是否支持自动切换 | 否 |
+| 依赖组件 | CM、`gs_sdr`（3.1.0 起） |
+
 ## 可获得性
 
 本特性自openGauss 3.1.0版本开始引入。
 
 ## 特性简介
 
-openGauss 3.1.0支持两地三中心跨Region容灾。
+openGauss 3.1.0支持两地三中心跨Region容灾。同一套流式双集群能力也可用于[同城双中心 / 两地双中心](dual_center_dual_cluster_streaming_dr.md)部署。
 
 ## 客户价值
 
@@ -23,7 +34,8 @@ openGauss 3.1.0支持两地三中心跨Region容灾。
 
 该特性当前提供以下解决方案：
 
-基于流式复制的异地容灾解决方案（从openGauss 3.1.0版本开始提供该解决方案）。
+- [基于流式复制的异地容灾解决方案](disaster_recovery_solution_based_on_streaming_replication.md)（从openGauss 3.1.0版本开始提供该解决方案）。
+- [双中心双集群流式容灾解决方案](dual_center_dual_cluster_streaming_dr.md)（同城双中心、两地双中心拓扑说明与部署步骤）。
 
 ## 特性增强
 

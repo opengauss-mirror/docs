@@ -41,6 +41,8 @@ sections:
             href: ./two_city_three_dc_dr.md
           - label: 基于流式复制的异地容灾解决方案
             href: ./disaster_recovery_solution_based_on_streaming_replication.md
+          - label: 双中心双集群流式容灾解决方案
+            href: ./dual_center_dual_cluster_streaming_dr.md
       - label: 资源池化架构
         sections: 
           - label: 概述
