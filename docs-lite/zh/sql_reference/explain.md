@@ -10,7 +10,7 @@
 
 若指定了ANALYZE选项，则该语句会被执行，然后根据实际的运行结果显示统计数据，包括每个计划节点内时间总开销（毫秒为单位）和实际返回的总行数。这对于判断计划生成器的估计是否接近现实非常有用。
 
-若指定了NORMALIZED选项，将额外显示语句归一化后的SQL文本、Unique SQL ID以及归一化后的参数值，执行计划本身与普通EXPLAIN一致。若指定了GENERIC_PLAN选项，则会将语句中的常量或问号（`?`）占位符统一转换为参数，生成与具体参数值无关的通用执行计划。
+若指定了NORMALIZED选项，将额外显示语句归一化后的SQL文本、Unique SQL ID以及归一化后的参数值，执行计划本身与普通EXPLAIN一致。若指定了GENERIC_PLAN选项，则会将语句中的常量统一转换为参数，生成与具体参数值无关的通用执行计划；在B兼容性数据库中，问号（`?`）占位符也会被统一转换为参数。
 
 ## 注意事项<a name="zh-cn_topic_0283136728_zh-cn_topic_0237122163_zh-cn_topic_0059777774_s9667906bf0d748b38b576a8e40549816"></a>
 
@@ -48,16 +48,16 @@
 
 - 归一化信息（Normalized SQL、Unique SQL ID、Parameter Values）仅在TEXT格式（或explain\_perf\_mode为非normal的性能模式）下输出；使用FORMAT JSON、XML或YAML时只输出执行计划。
 
-- 在EXPLAIN (GENERIC_PLAN)语句中，`?`会被识别为参数占位符，多个`?`按出现顺序依次编号为$1、$2……。此时`?`、`?|`、`?&`、`??`等以`?`命名的操作符在该语句内不可用；字符串常量、注释以及美元引用字符串中的`?`仍作为普通字符处理。
+- 在B兼容性数据库的EXPLAIN (GENERIC_PLAN)语句中，`?`会被识别为参数占位符，多个`?`按出现顺序依次编号为$1、$2……。此时`?`、`?|`、`?&`、`??`等以`?`命名的操作符在该语句内不可用；字符串常量、注释以及美元引用字符串中的`?`仍作为普通字符处理。在A、C、PG等其他兼容性数据库中，`?`不会被识别为占位符，保持其原有的操作符语义，`?`、`?|`、`?&`等操作符可正常使用。
 
-- 同一语句中不能同时使用`?`占位符和$N参数，否则报错。
+- 在B兼容性数据库中，同一语句中不能同时使用`?`占位符和$N参数，否则报错。
 
     ```
     openGauss=# explain (generic_plan) select * from student where id between $1 and ?;
     ERROR:  It is forbidden to use question mark and dollar quoting together.
     ```
 
-- 在B兼容性数据库中，NORMALIZED和GENERIC_PLAN的行为与A兼容性数据库一致。
+- 在B兼容性数据库中，NORMALIZED的行为与A兼容性数据库一致；GENERIC_PLAN除`?`占位符的处理外（`?`仅在B兼容性数据库中被识别为参数占位符，在其他兼容性数据库中保持其操作符语义），其余行为与A兼容性数据库一致。
 
 ## 语法格式<a name="zh-cn_topic_0283136728_zh-cn_topic_0237122163_zh-cn_topic_0059777774_sfa16ba6ad51c455aa79e9602a5998838"></a>
 
@@ -201,13 +201,13 @@
 
 - **GENERIC_PLAN boolean**
 
-    生成通用执行计划。语句中的常量以及`?`占位符会被统一转换为参数，输出与具体参数值无关的执行计划。语句中也可以直接使用$N形式的参数，其参数类型由上下文推导或由客户端指定；自动转换的常量从已有参数编号之后依次编号，不会与$N冲突。
+    生成通用执行计划。语句中的常量会被统一转换为参数，输出与具体参数值无关的执行计划；在B兼容性数据库中，`?`占位符也会被统一转换为参数。语句中也可以直接使用$N形式的参数，其参数类型由上下文推导或由客户端指定；自动转换的常量从已有参数编号之后依次编号，不会与$N冲突。
 
     该选项不能与ANALYZE、NORMALIZED同时使用；其输出中只包含Unique SQL ID，不包含Normalized SQL和Parameter Values。
 
     取值范围：
 
-    - TRUE（缺省值）：将常量或`?`占位符转换为参数后生成通用执行计划。
+    - TRUE（缺省值）：将常量转换为参数（B兼容性数据库中`?`占位符也会被转换）后生成通用执行计划。
     - FALSE：不做转换，按普通EXPLAIN处理。
 
 - **FORMAT**
@@ -302,7 +302,7 @@ openGauss=# explain (generic_plan costs false) select * from test_t where c2 = '
    Filter: ((c2)::text = $1)
 (3 rows)
 
--- 8、在 GENERIC_PLAN 中使用问号占位符
+-- 8、在B兼容性数据库的 GENERIC_PLAN 中使用问号占位符
 openGauss=# explain (generic_plan costs false) select * from test_t where c2 = ?;
                         QUERY PLAN
 -----------------------------------------------------
