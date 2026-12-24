@@ -11,6 +11,8 @@ sections:
     href: ./springboot_development.md
   - label: 基于SpringDataJPA开发        
     href: ./springdatajpa_development.md
+  - label: 基于mysqljs/mysql开发
+    href: ./mysqljs_development.md
   - label: 基于HikariCP开发
     href: ./hikaricp_development.md
   - label: 基于Tomcat JDBC Pool开发
