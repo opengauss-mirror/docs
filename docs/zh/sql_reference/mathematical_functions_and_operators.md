@@ -803,6 +803,38 @@ keywords: [openGauss, 数字操作函数和操作符, SQL参考, 数字操作符
     (1 row)
     ```
 
+- log10\(x numeric\)
+
+    描述：以10为底的对数。
+
+    返回值类型: numeric，在B库中返回值类型为double precision
+
+    示例：
+
+    ```sql
+    openGauss=# SELECT log10(10.0);
+           log10         
+    --------------------
+     1.0000000000000000
+    (1 row)
+    ```
+
+- log10\(x double precision\)
+
+    描述：以10为底的对数。
+
+    返回值类型: double precision
+
+    示例：
+
+    ```sql
+    openGauss=# SELECT log10(10);
+     log10
+    -------
+         1
+    (1 row)
+    ```
+
 - mod\(x,y\)
 
     描述：x/y的余数（模）。如果x是0，则返回0。
