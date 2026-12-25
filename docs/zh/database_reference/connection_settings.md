@@ -79,6 +79,8 @@ keywords: [openGauss, 连接设置, 数据库参考, light\_comm, listen\_addres
 
 **参数说明**： 允许和数据库连接的最大并发连接数。此参数会影响openGauss的并发能力。
 
+当max\_connections小于或等于100时，数据库通过扫描进程数组判断顶层事务是否正在运行，减少分配事务号和结束事务时维护哈希表的开销。在低并发且事务频繁启动和提交的场景下，该优化有助于提高事务吞吐量。
+
 该参数属于POSTMASTER类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
 **取值范围**： 整型。最小值为10（要大于max\_wal\_senders），理论最大值为262143，实际最大值为动态值，计算公式为“262143 - job\_queue\_processes - autovacuum\_max\_workers - AUXILIARY\_BACKENDS - AV\_LAUNCHER\_PROCS - max\_inner\_tool\_connections”。[job\_queue\_processes](../database_reference/scheduled_task.md#zh-cn_topic_0283137574_zh-cn_topic_0237124754_zh-cn_topic_0059778487_section10342177134137)、[autovacuum\_max\_workers](../database_reference/automatic_vacuuming.md#zh-cn_topic_0237124730_zh-cn_topic_0059778244_s76932f79410248ba8923017d19982673)和[max\_inner\_tool\_connections](#zh-cn_topic_0283136886_section132711513143211)的值取决于对应GUC参数的设置。AUXILIARY\_BACKENDS为预留辅助线程数，固定为20。AV\_LAUNCHER\_PROCS为预留autovacuum的launcher线程数，固定为2。
