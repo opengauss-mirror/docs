@@ -42,6 +42,10 @@
 
 **默认值**：'16, 2, \(nobind\)'
 
+> [!TIP]须知
+>
+> - 线程池中的线程数为固定配置值，正常运行期间不随负载变化，线程池动态扩缩容机制触发条件参见[支持线程池高并发](../characteristic_description/high_concurrency_of_thread_pools.md)。
+
 ## thread_pool_stream_attr
 
 **参数说明**： 用于控制stream线程池功能的详细属性，stream线程只在DN生效，该参数仅在enable_thread_pool打开后生效，仅sysadmin用户可以访问。该参数属于POSTMASTER类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
