@@ -58,7 +58,7 @@ LOCAL\_THREADPOOL\_STATUS视图显示线程池下工作线程及会话的状态�
 <td class="cellrowborder" valign="top" width="19.49%" headers="mcps1.2.4.1.2 "><p id="p1161331191120"><a name="p1161331191120"></a><a name="p1161331191120"></a>text</p>
 </td>
 <td class="cellrowborder" valign="top" width="56.76%" headers="mcps1.2.4.1.3 "><p id="zh-cn_topic_0059778133_a027cb0c2fb494d2f96e6a0450a09023e"><a name="zh-cn_topic_0059778133_a027cb0c2fb494d2f96e6a0450a09023e"></a><a name="zh-cn_topic_0059778133_a027cb0c2fb494d2f96e6a0450a09023e"></a>线程池中线程相关信息，包括以下信息：</p>
-<a name="ul164246573148"></a><a name="ul164246573148"></a><ul id="ul164246573148"><li>default：该线程池组中的初始线程数量。</li><li>new：该线程池组中新增线程的数量。</li><li>expect：该线程池组中预期线程的数量。</li><li>actual：该线程池组中实际线程的数量。</li><li>idle：该线程池组中空闲线程的数量。</li><li>pending：该线程池组中等待线程的数量。</li></ul>
+<a name="ul164246573148"></a><a name="ul164246573148"></a><ul id="ul164246573148"><li>default：该线程池组中的初始线程数量。</li><li>new：该线程池组中新增线程的数量。</li><li>expect：该线程池组中预期线程的数量。</li><li>actual：该线程池组中实际线程的数量。</li><li>idle：该线程池组中空闲线程的数量。</li><li>pending：该线程池组中处于待退出状态的线程数量。仅在线程池缩容过程中出现：调度器将此前扩容产生的多余空闲线程标记为待退出，此类线程不再接收新任务并随后自行结束，正常运行时该值为0。</li></ul>
 </td>
 </tr>
 <tr id="row78596541114"><td class="cellrowborder" valign="top" width="23.75%" headers="mcps1.2.4.1.1 "><p id="p785912516116"><a name="p785912516116"></a><a name="p785912516116"></a>session_info</p>
@@ -79,3 +79,8 @@ LOCAL\_THREADPOOL\_STATUS视图显示线程池下工作线程及会话的状态�
 </tr>
 </tbody>
 </table>
+
+> [!TIP]须知
+>
+> - 线程池的工作线程总数由GUC参数[thread_pool_attr](../database_reference/thread_pool.md)中thread_num的取值决定（默认值为16），正常情况下worker_info中的expect、actual等于该配置值，不随负载变化。线程池的动态扩缩容机制参见[支持线程池高并发](../characteristic_description/high_concurrency_of_thread_pools.md)。
+> - 会话排队情况请查看session_info中的waiting字段，该值表示该线程池组就绪队列中等待被工作线程服务的会话数量。
