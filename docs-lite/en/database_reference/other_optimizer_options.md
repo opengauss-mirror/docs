@@ -171,6 +171,22 @@ This parameter is a SUSET parameter. Set it based on instructions provided in  [
 
 **Default value**:  **on**
 
+## enable\_indexscan\_optimization<a name="en-us_topic_0283137548_en-us_topic_0237124743_section4605202011597"></a>
+
+**Parameter description**: Controls whether openGauss optimizes index-only scans, bitmap index scans, bitmap merging, and index builds.
+
+This parameter is a USERSET parameter. Set it based on instructions provided in [Table 1](../database_administration_guide/reset_parameters.md#en-us_topic_0283137176_en-us_topic_0237121562_en-us_topic_0059777490_t91a6f212010f4503b24d7943aed6d846).
+
+**Value range**: Boolean
+
+- **on** extracts all column values in a single pass when an operation such as an `Index Only Scan` reads an entire index tuple. When a page number alone identifies a data page, openGauss uses an open-addressing hash table to build the bitmap. Otherwise, it uses a dynamic hash table. Certain index operations call the functions provided by the index access method directly.
+- **off** extracts values from index tuples one column at a time, uses a dynamic hash table to build bitmaps, and invokes the functions for those index operations through the generic function call interface.
+
+**Default value**: **on**
+
+>[!TIP]NOTICE
+> Starting with openGauss 8.0.0-RC1, new installations default to **on**. Earlier versions default to **off**. An OM upgrade from an earlier version preserves the pre-upgrade setting.
+
 ## enable\_global\_plancache<a name="en-us_topic_0283137548_section1062361853620"></a>
 
 **Parameter description**: Specifies whether to share the cache of the PBE query execution plan. Enabling this function can reduce the memory usage of database nodes in high concurrency scenarios.

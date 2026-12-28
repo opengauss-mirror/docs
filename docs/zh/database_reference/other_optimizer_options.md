@@ -211,16 +211,19 @@ UNION ALL 分支重排的使用案例参见[案例：调整查询重写GUC参数
 
 ## enable\_indexscan\_optimization<a name="zh-cn_topic_0283137548_zh-cn_topic_0237124743_section4605202011597"></a>
 
-**参数说明**：控制是否对astore存储引擎下的btree索引扫描 (IndexScan和IndexOnlyScan) 进行优化。
+**参数说明**：控制是否对仅索引扫描、位图索引扫描、位图合并和索引构建等操作进行优化。
 
-该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md)中对应设置方法进行设置。
+该参数属于USERSET类型参数，请参考[表1](../database_administration_guide/reset_parameters.md#zh-cn_topic_0283137176_zh-cn_topic_0237121562_zh-cn_topic_0059777490_t91a6f212010f4503b24d7943aed6d846)中对应设置方法进行设置。
 
-**取值范围**：布尔型。
+**取值范围**：布尔型
 
-- on：表示使用。
-- off：表示不使用。
+- **on** 表示在仅索引扫描（`Index Only Scan`）等需要解析整个索引元组的场景中，一次遍历即可提取各列的值。构建位图时，如果仅凭页号就能区分数据页，则使用开放寻址哈希表，否则仍使用动态哈希表。部分索引操作直接调用索引访问方法提供的函数。
+- **off** 表示逐列提取索引元组中的值，使用动态哈希表构建位图，并通过通用函数调用接口执行上述索引操作。
 
-**默认值**：off
+**默认值**：on
+
+>[!TIP]须知
+> 从 openGauss 8.0.0-RC1 起，新安装的实例默认为 **on**，此前版本默认为 **off**。通过 OM 从旧版本升级时，沿用升级前的参数设置。
 
 ## enable\_global\_plancache<a name="zh-cn_topic_0283137548_section1062361853620"></a>
 
