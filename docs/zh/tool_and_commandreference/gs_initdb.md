@@ -129,7 +129,7 @@ gs\_initdb支持的常用参数和不常用参数请分别参见[表 1](#zh-cn_t
 <p id="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_zh-cn_topic_0058968084_p338903114578"><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_zh-cn_topic_0058968084_p338903114578"></a><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_zh-cn_topic_0058968084_p338903114578"></a>默认值：trust</p>
 </td>
 </tr>
-<tr id="row12539171811324"><td class="cellrowborder" valign="top" width="23.76%" headers="mcps1.2.4.1.1 "><p id="p15540141819327"><a name="p15540141819327"></a><a name="p15540141819327"></a>-c, --enable-dcf</p>
+<tr id="row12539171811324"><td class="cellrowborder" valign="top" width="23.76%" headers="mcps1.2.4.1.1 "><p id="p15540141819327"><a name="p15540141819327"></a><a name="p15540141819327"></a>--enable-dcf</p>
 </td>
 <td class="cellrowborder" valign="top" width="32.6%" headers="mcps1.2.4.1.2 "><p id="p165409187329"><a name="p165409187329"></a><a name="p165409187329"></a>设置安装的节点为DCF模式</p>
 </td>
@@ -282,7 +282,14 @@ zh_SG.gbk
 </th>
 </tr>
 </thead>
-<tbody><tr id="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_r20e8aa016e00498e8cdd78cb91ae1259"><td class="cellrowborder" valign="top" width="15.939999999999998%" headers="mcps1.2.4.1.1 "><p id="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a>-d, --debug</p>
+<tbody><tr id="row_guc_set_override"><td class="cellrowborder" valign="top" width="15.939999999999998%" headers="mcps1.2.4.1.1 "><p id="p_guc_set_override_name"><a name="p_guc_set_override_name"></a><a name="p_guc_set_override_name"></a>-c, --set NAME=VALUE</p>
+</td>
+<td class="cellrowborder" valign="top" width="60.940000000000005%" headers="mcps1.2.4.1.2 "><p id="p_guc_set_override_desc"><a name="p_guc_set_override_desc"></a><a name="p_guc_set_override_desc"></a>覆盖GUC参数的默认值，例如：-c shared_buffers=128MB。该参数可多次指定，gs_initdb探测合适的配置时会使用该值，并将其写入“postgresql.conf”文件。</p>
+</td>
+<td class="cellrowborder" valign="top" width="23.119999999999997%" headers="mcps1.2.4.1.3 "><p id="p_guc_set_override_range"><a name="p_guc_set_override_range"></a><a name="p_guc_set_override_range"></a>NAME为GUC参数名称，VALUE为参数值，格式为NAME=VALUE。</p>
+</td>
+</tr>
+<tr id="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_r20e8aa016e00498e8cdd78cb91ae1259"><td class="cellrowborder" valign="top" width="15.939999999999998%" headers="mcps1.2.4.1.1 "><p id="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a>-d, --debug</p>
 </td>
 <td class="cellrowborder" valign="top" width="60.940000000000005%" headers="mcps1.2.4.1.2 "><p id="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a20acb965470a4011b6a112fba8fdd554"><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a20acb965470a4011b6a112fba8fdd554"></a><a name="zh-cn_topic_0287276015_zh-cn_topic_0237152414_zh-cn_topic_0059778168_a20acb965470a4011b6a112fba8fdd554"></a>从初始化后端打印调试输出信息。初始化后端是gs_initdb用于创建系统表的程序。</p>
 </td>

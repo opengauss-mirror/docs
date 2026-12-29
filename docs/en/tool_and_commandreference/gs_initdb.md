@@ -129,7 +129,7 @@ For details about common parameters and uncommon parameters supported by **gs\_i
 <p id="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_en-us_topic_0058968084_p338903114578"><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_en-us_topic_0058968084_p338903114578"></a><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_en-us_topic_0058968084_p338903114578"></a>Default value: <strong id="b67616923615"><a name="b67616923615"></a><a name="b67616923615"></a>trust</strong></p>
 </td>
 </tr>
-<tr id="row12539171811324"><td class="cellrowborder" valign="top" width="23.76%" headers="mcps1.2.4.1.1 "><p id="p15540141819327"><a name="p15540141819327"></a><a name="p15540141819327"></a>-c, --enable-dcf</p>
+<tr id="row12539171811324"><td class="cellrowborder" valign="top" width="23.76%" headers="mcps1.2.4.1.1 "><p id="p15540141819327"><a name="p15540141819327"></a><a name="p15540141819327"></a>--enable-dcf</p>
 </td>
 <td class="cellrowborder" valign="top" width="32.6%" headers="mcps1.2.4.1.2 "><p id="p165409187329"><a name="p165409187329"></a><a name="p165409187329"></a>Sets the node to be installed to the DCF mode.</p>
 </td>
@@ -282,7 +282,14 @@ During <td class="cellrowborder" valign="top" width="32.6%" headers="mcps1.2.4.1
 </th>
 </tr>
 </thead>
-<tbody><tr id="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_r20e8aa016e00498e8cdd78cb91ae1259"><td class="cellrowborder" valign="top" width="15.939999999999998%" headers="mcps1.2.4.1.1 "><p id="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a>-d, --debug</p>
+<tbody><tr id="row_guc_set_override"><td class="cellrowborder" valign="top" width="15.939999999999998%" headers="mcps1.2.4.1.1 "><p id="p_guc_set_override_name"><a name="p_guc_set_override_name"></a><a name="p_guc_set_override_name"></a>-c, --set NAME=VALUE</p>
+</td>
+<td class="cellrowborder" valign="top" width="60.940000000000005%" headers="mcps1.2.4.1.2 "><p id="p_guc_set_override_desc"><a name="p_guc_set_override_desc"></a><a name="p_guc_set_override_desc"></a>Overrides the default value of a GUC parameter, for example, -c shared_buffers=128MB. This parameter can be specified multiple times. The value is used when gs_initdb probes for suitable settings and is also written into the postgresql.conf file.</p>
+</td>
+<td class="cellrowborder" valign="top" width="23.119999999999997%" headers="mcps1.2.4.1.3 "><p id="p_guc_set_override_range"><a name="p_guc_set_override_range"></a><a name="p_guc_set_override_range"></a>NAME is the name of a GUC parameter and VALUE is its value, in the format NAME=VALUE.</p>
+</td>
+</tr>
+<tr id="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_r20e8aa016e00498e8cdd78cb91ae1259"><td class="cellrowborder" valign="top" width="15.939999999999998%" headers="mcps1.2.4.1.1 "><p id="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a08696e88c5504abeb747084aa8a014e5"></a>-d, --debug</p>
 </td>
 <td class="cellrowborder" valign="top" width="60.940000000000005%" headers="mcps1.2.4.1.2 "><p id="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a20acb965470a4011b6a112fba8fdd554"><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a20acb965470a4011b6a112fba8fdd554"></a><a name="en-us_topic_0287276015_en-us_topic_0237152414_en-us_topic_0059778168_a20acb965470a4011b6a112fba8fdd554"></a>Prints debugging output from the bootstrap backend. The bootstrap backend is used by gs_initdb to create system catalogs. After the configuration is successful, a log is recorded to notify you of the value of this parameter.</p>
 </td>
